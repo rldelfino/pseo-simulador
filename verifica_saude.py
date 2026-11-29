@@ -7,7 +7,7 @@ noindex, AdSense de volta, chave do IndexNow ou arquivo do Bing sumidos, /embed
 sem permissão de iframe. Tudo o mais fica no resumo do job (sem e-mail).
 
 Uso: python verifica_saude.py --dominio https://simulador.datalabglobal.com \
-       --min-urls 250 --max-urls 800 --chave-indexnow <chave> --paginas /metodologia,/dados-abertos
+       --min-urls 40 --max-urls 150 --chave-indexnow <chave> --paginas /metodologia,/dados-abertos
 """
 import argparse
 import os
