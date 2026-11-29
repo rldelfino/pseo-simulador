@@ -165,6 +165,15 @@ MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">@@D_K_NOTA@@</p>
 
+  <section class="blk" aria-labelledby="t-outros">
+    <h2 id="t-outros">Outros créditos para o seu caso</h2>
+    <div class="cols3">
+      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
+      <a class="card" href="https://condominio.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="condominio"><h3>Empréstimo para condomínios</h3><p>Obra no prédio? Veja a parcela por unidade antes de levar o assunto à assembleia.</p><span class="go">Simular para o condomínio →</span></a>
+      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
+    </div>
+  </section>
+
   <section class="blk" id="bancos" aria-labelledby="t-bancos">
     <div class="kicker">Comparação</div>
     <h2 id="t-bancos">O mesmo financiamento em cada banco</h2>
