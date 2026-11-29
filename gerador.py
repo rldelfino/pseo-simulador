@@ -1720,10 +1720,10 @@ def gerar_paginas_pseo():
     </main>
 
     <!-- FOOTER COM SUPORTE HUMANO DISCRETO -->
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
@@ -2149,10 +2149,10 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
         </div>
     </main>
 
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
@@ -3485,10 +3485,10 @@ def gerar_comparador_bancos(pasta_saida, data_ultima_atualizacao, dominio, taxas
         </div>
     </main>
 
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
@@ -3633,8 +3633,33 @@ def _cta_comparacao(titulo):
         </div>'''
 
 
+def bloco_outros_creditos():
+    """Links no corpo (não no rodapé) para os outros simuladores: leva visitante e rastreador aos produtos novos."""
+    return '''<section class="max-w-5xl mx-auto px-4 sm:px-6 mt-12" aria-labelledby="t-outros">
+        <h2 id="t-outros" class="text-white font-bold text-lg mb-4">Outros créditos para o seu caso</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+            <a href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-emerald-500/30 transition-colors">
+                <h3 class="text-emerald-400 font-bold text-sm">Home Equity: crédito com imóvel em garantia</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular Home Equity →</span>
+            </a>
+            <a href="https://condominio.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="condominio" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-emerald-500/30 transition-colors">
+                <h3 class="text-emerald-400 font-bold text-sm">Empréstimo para condomínios</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Obra no prédio? Veja a parcela por unidade antes de levar o assunto à assembleia.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular para o condomínio →</span>
+            </a>
+            <a href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-emerald-500/30 transition-colors">
+                <h3 class="text-emerald-400 font-bold text-sm">Empréstimo pessoal com crédito do cartão</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular o empréstimo →</span>
+            </a>
+        </div>
+    </section>
+    '''
+
+
 def _footer_comparacao():
-    return f'''<footer class="border-t border-white/5 py-8 mt-10">
+    return f'''{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -4450,10 +4475,10 @@ def gerar_pagina_sobre(pasta_saida, dominio):
         </div>
     </nav>
     {corpo}
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
@@ -4539,10 +4564,10 @@ def gerar_pagina_aprenda(art, pasta_saida, dominio, data_atualizacao):
         </div>
     </nav>
     {corpo}
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
@@ -4609,10 +4634,10 @@ def gerar_hub_aprenda(artigos, pasta_saida, dominio):
         </div>
     </nav>
     {corpo}
-    <footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
-            <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="https://www.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Outros produtos Datalab</a>
                 <a href="https://emprestimo.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Empréstimo com crédito do cartão</a>
                 <a href="https://homeequity.datalabglobal.com/" class="inline-flex items-center justify-center text-slate-400 hover:text-emerald-500 text-[10px] tracking-widest uppercase transition-colors">Home Equity</a>
