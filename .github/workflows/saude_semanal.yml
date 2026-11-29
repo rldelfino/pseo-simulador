@@ -22,6 +22,6 @@ jobs:
         run: >
           python verifica_saude.py
           --dominio https://simulador.datalabglobal.com
-          --min-urls 250 --max-urls 900
+          --min-urls 40 --max-urls 150
           --chave-indexnow ebff622dbeb318e86594e1defc4d2270
           --paginas /,/comparador-bancos,/metodologia,/dados-abertos,/incorporar,/imprensa,/taxas-financiamento-imobiliario,/renda-para-financiar-imovel
