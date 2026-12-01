@@ -110,7 +110,7 @@ def montar_guias(calc, reais):
                 ("https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm", "Constituição Federal, art. 156, II (ITBI é municipal)"),
                 ("https://www.planalto.gov.br/ccivil_03/leis/l10169.htm", "Lei federal 10.169/2000 (emolumentos fixados pelos Estados e pelo DF)"),
                 ("https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2513", "Prefeitura de São Paulo: cálculo do ITBI (exemplo de regra municipal)"),
-                ("https://www2.recife.pe.gov.br/noticias/22/03/2018/secretaria-de-financas-reforca-importancia-de-registro-imobiliario-em-cartorio", "Prefeitura do Recife: ITBI pago é condição para o registro (exemplo)"),
+                ("https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm", "Lei 6.015/1973 (Registros Públicos), art. 289: o oficial de registro fiscaliza o pagamento dos impostos"),
                 ("https://www.caixa.gov.br/voce/habitacao/financiamento/aquisicao-imovel-novo/Paginas/default.aspx", "Caixa: etapas do financiamento, registro e despesas do comprador"),
             ]) + f'\n        <p class="text-xs text-slate-500">Conferido em {DATA_CONFERIDO}. Alíquotas e tabelas mudam: confirme na prefeitura e no cartório.</p>',
         ]),
