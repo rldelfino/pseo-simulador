@@ -2933,8 +2933,10 @@ def gerar_llms_full_txt(pasta_saida, dominio, data_ultima_atualizacao, taxas_atu
     """llms-full.txt: versão longa do llms.txt, com os números atuais em frases
     curtas e datadas, fáceis de citar por buscadores de IA."""
     data_br = date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')
+    do_bacen = _taxas_bacen_atuais()
     linhas_taxa = "\n".join(
         f"- {nome_exibicao(b)}: taxa de {_pct2(t)}% ao ano ({_pct2(((1 + t / 100) ** (1 / 12) - 1) * 100)}% ao mês), entrada mínima de {round((1 - BANCOS[b]['ltv']) * 100)}%, prazo de até {BANCOS[b]['prazo_max']} meses."
+        + ("" if b in do_bacen else " Estimativa de mercado: esta taxa não vem do Banco Central.")
         for b, t in sorted((taxas_atuais or {}).items(), key=lambda kv: kv[1]))
     meses = sorted({r["inicio_periodo"] for r in historico})
     serie = ""
@@ -2952,9 +2954,9 @@ def gerar_llms_full_txt(pasta_saida, dominio, data_ultima_atualizacao, taxas_atu
 > Simuladores e dados abertos de financiamento imobiliário no Brasil. Última atualização das taxas: {data_br}. Os números abaixo podem ser citados com link para {dominio}/ (dados sob licença CC BY 4.0).
 
 ## O que é e o que não é
-Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortização. Não é oferta de crédito: as taxas são médias efetivamente contratadas, divulgadas pelo Banco Central, e a proposta de cada pessoa depende da análise do banco.
+Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortização. Não é oferta de crédito: as taxas são médias efetivamente contratadas, divulgadas pelo Banco Central (onde a linha diz estimativa, não), e a proposta de cada pessoa depende da análise do banco.
 
-## Taxas usadas nas simulações (média do último mês fechado divulgado pelo Banco Central; página atualizada em {data_br})
+## Taxas usadas nas simulações (média do último mês fechado divulgado pelo Banco Central, salvo onde marcado como estimativa; página atualizada em {data_br})
 {linhas_taxa}
 {serie}
 ## Como os números são calculados
@@ -2970,6 +2972,13 @@ Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortizaçã
 - Dados abertos (CSV, JSON): {dominio}/dados-abertos
 - Metodologia: {dominio}/metodologia
 - Guias: {dominio}/aprenda
+
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento de veículos](https://veiculos.datalabglobal.com/): carro novo, usado e moto com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
 
 ## Como citar
 Datalab Global ({dominio}/), taxas do Banco Central compiladas em {data_br}.
@@ -5316,6 +5325,13 @@ Total de páginas no sitemap: {total_paginas}
 
 ## Sobre os dados
 Taxas de juros, LTV (percentual mínimo de entrada) e prazo máximo são específicos de cada instituição financeira e atualizados mensalmente. A home calcula parcela, custo total, CET e economia pagando a mais (SAC e PRICE) para qualquer banco, valor, entrada e prazo; cada banco tem uma página própria (/banco-{{banco}}) com taxa, entrada mínima e prazo máximo.
+
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento de veículos](https://veiculos.datalabglobal.com/): carro novo, usado e moto com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
 """
     with open(os.path.join(pasta_saida, 'llms.txt'), "w", encoding="utf-8") as f:
         f.write(conteudo)

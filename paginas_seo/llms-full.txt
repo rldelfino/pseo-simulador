@@ -3,13 +3,13 @@
 > Simuladores e dados abertos de financiamento imobiliário no Brasil. Última atualização das taxas: 20/11/2026. Os números abaixo podem ser citados com link para https://simulador.datalabglobal.com/ (dados sob licença CC BY 4.0).
 
 ## O que é e o que não é
-Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortização. Não é oferta de crédito: as taxas são médias efetivamente contratadas, divulgadas pelo Banco Central, e a proposta de cada pessoa depende da análise do banco.
+Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortização. Não é oferta de crédito: as taxas são médias efetivamente contratadas, divulgadas pelo Banco Central (onde a linha diz estimativa, não), e a proposta de cada pessoa depende da análise do banco.
 
-## Taxas usadas nas simulações (média do último mês fechado divulgado pelo Banco Central; página atualizada em 20/11/2026)
+## Taxas usadas nas simulações (média do último mês fechado divulgado pelo Banco Central, salvo onde marcado como estimativa; página atualizada em 20/11/2026)
 - Banrisul: taxa de 10,49% ao ano (0,83% ao mês), entrada mínima de 25%, prazo de até 360 meses.
-- Poupex: taxa de 10,80% ao ano (0,86% ao mês), entrada mínima de 10%, prazo de até 420 meses.
+- Poupex: taxa de 10,80% ao ano (0,86% ao mês), entrada mínima de 10%, prazo de até 420 meses. Estimativa de mercado: esta taxa não vem do Banco Central.
 - Sicoob: taxa de 10,93% ao ano (0,87% ao mês), entrada mínima de 20%, prazo de até 360 meses.
-- BRB: taxa de 11,36% ao ano (0,90% ao mês), entrada mínima de 20%, prazo de até 420 meses.
+- BRB: taxa de 11,36% ao ano (0,90% ao mês), entrada mínima de 20%, prazo de até 420 meses. Estimativa de mercado: esta taxa não vem do Banco Central.
 - Caixa: taxa de 11,97% ao ano (0,95% ao mês), entrada mínima de 20%, prazo de até 420 meses.
 - Itaú: taxa de 12,22% ao ano (0,97% ao mês), entrada mínima de 20%, prazo de até 360 meses.
 - Sicredi: taxa de 12,23% ao ano (0,97% ao mês), entrada mínima de 20%, prazo de até 360 meses.
@@ -37,6 +37,13 @@ Calcula parcela (SAC e PRICE), CET estimado e economia de juros com amortizaçã
 - Dados abertos (CSV, JSON): https://simulador.datalabglobal.com/dados-abertos
 - Metodologia: https://simulador.datalabglobal.com/metodologia
 - Guias: https://simulador.datalabglobal.com/aprenda
+
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento de veículos](https://veiculos.datalabglobal.com/): carro novo, usado e moto com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
 
 ## Como citar
 Datalab Global (https://simulador.datalabglobal.com/), taxas do Banco Central compiladas em 20/11/2026.

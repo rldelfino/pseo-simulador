@@ -263,3 +263,16 @@ def test_hubs_e_comparador_trazem_o_bloco_de_requisitos():
     pasta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "paginas_seo")
     for nome in ("banco-sicredi.html", "banco-itau.html", "comparador-bancos.html"):
         assert "Antes de pedir a proposta" in open(os.path.join(pasta, nome), encoding="utf-8").read(), nome
+
+
+def test_llms_marca_estimativa_e_aponta_para_os_outros_simuladores():
+    import gerador as g
+    do_bacen = g._taxas_bacen_atuais()
+    linhas = [ln for ln in _ler("llms-full.txt").splitlines() if ": taxa de " in ln]
+    assert len(linhas) == len(g.BANCOS)
+    for banco in g.BANCOS:
+        linha = next(ln for ln in linhas if ln.startswith("- %s:" % g.nome_exibicao(banco)))
+        assert ("não vem do Banco Central" in linha) == (banco not in do_bacen), linha
+    for nome in ("llms.txt", "llms-full.txt"):
+        for host in ("veiculos", "emprestimo", "homeequity", "autoequity", "condominio"):
+            assert "https://%s.datalabglobal.com/" % host in _ler(nome), (nome, host)
