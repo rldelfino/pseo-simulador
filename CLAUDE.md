@@ -22,7 +22,7 @@ Idioma: português do Brasil. Estilo: curto, sem jargão, números reais, dizer 
 `layout_home.py` (HTML), `gerador_home.py` (montagem e valores iniciais), `calculo_home.py` (conta de referência) = `src/calculo_home.js` (testado Python x JS por Node), `src/home.js`, `src/home.css`. O estado inicial (média dos bancos, R$ 500 mil, entrada R$ 100 mil, 30 anos, SAC) vem escrito no HTML.
 
 ## Mini simulador nas páginas internas (01/12/2026)
-Bancos, valor x prazo, índice, renda e comparador têm campos próprios no topo (`mini.py` = HTML com a conta já feita por `calculo_home.py`; `src/mini.js` + `src/mini.css`, copiados pelo gerador). Antes só a home simulava. Sem `style=` nem script inline no bloco; testes em `tests/test_mini_simulador.py`. Servidor de teste com os cabeçalhos do `_headers`: `servidor_local.servir(porta)`.
+Bancos, valor x prazo, índice, renda (inclusive o índice de renda), taxas mês a mês, guias e comparador têm campos próprios (nas taxas mês a mês a conta usa as taxas mais recentes, não as do mês da página); no topo ou logo após o texto (`mini.py` = HTML com a conta já feita por `calculo_home.py`; `src/mini.js` + `src/mini.css`, copiados pelo gerador). Antes só a home simulava. Sem `style=` nem script inline no bloco; testes em `tests/test_mini_simulador.py`. Servidor de teste com os cabeçalhos do `_headers`: `servidor_local.servir(porta)`.
 
 ## Estado (20/11/2026)
 - PR da correção da taxa mensal e PR do template novo da home abertos (não mesclados).

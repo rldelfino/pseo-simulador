@@ -1,4 +1,4 @@
-"""Mini simulador das páginas internas (dez/2026): bancos, valor x prazo, renda, índice e comparador têm campos de
+"""Mini simulador das páginas internas (dez/2026): bancos, valor x prazo, renda, taxas, guias e comparador têm campos de
 verdade; os números do HTML são os da conta da home; o JavaScript usa os mesmos limites do Python."""
 import glob
 import json
@@ -23,7 +23,7 @@ BANCO = {"k": "Teste", "n": "Banco Teste", "t": 11.0, "l": 0.8, "p": 360, "f": "
 
 def _paginas():
     nomes = [os.path.basename(p) for p in glob.glob(os.path.join(PASTA, "*.html"))]
-    return sorted(n for n in nomes if re.match(r"(banco-|financiamento-imobiliario|renda-para-financiar-imovel-|comparador-bancos)", n))
+    return sorted(n for n in nomes if re.match(r"(banco-|financiamento-imobiliario|renda-para-financiar-imovel|taxas-financiamento-imobiliario|aprenda-|comparador-bancos)", n))
 
 
 def _ler(nome):
@@ -37,7 +37,7 @@ def _bloco(html):
 
 def test_paginas_de_busca_tem_simulador():
     paginas = _paginas()
-    assert len(paginas) >= 26
+    assert len(paginas) >= 52
     for nome in paginas:
         html = _ler(nome)
         assert html.count('<section class="mini"') == 1, nome

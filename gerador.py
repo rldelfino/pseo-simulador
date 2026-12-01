@@ -1804,7 +1804,7 @@ def gerar_paginas_pseo():
     urls_comparacao += gerar_pagina_incorporar(pasta_saida, dominio, data_ultima_atualizacao)
     urls_comparacao += gerar_pagina_imprensa(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais_por_banco)
     urls_comparacao += gerar_analise_do_mes(pasta_saida, dominio, data_ultima_atualizacao)
-    urls_comparacao += gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, historico_cache)
+    urls_comparacao += gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, historico_cache, taxas_atuais_por_banco)
     urls_comparacao += gerar_pagina_metodologia(pasta_saida, dominio, data_ultima_atualizacao)
     urls_comparacao += gerar_paginas_renda(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais_por_banco)
     gerar_llms_full_txt(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais_por_banco, historico_cache)
@@ -1814,7 +1814,7 @@ def gerar_paginas_pseo():
     gerar_index_home(pasta_saida, links_por_banco, data_ultima_atualizacao)
     url_sobre = gerar_pagina_sobre(pasta_saida, dominio)
     urls_aprenda = [
-        gerar_pagina_aprenda(art, pasta_saida, dominio, data_ultima_atualizacao)
+        gerar_pagina_aprenda(art, pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais_por_banco)
         for art in ARTIGOS_APRENDA
     ]
     url_aprenda_hub = gerar_hub_aprenda(ARTIGOS_APRENDA, pasta_saida, dominio)
@@ -2541,7 +2541,7 @@ def _mediana(valores):
     return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
-def gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, historico):
+def gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, historico, taxas_atuais=None):
     """Uma página por mês da série do BACEN ('taxa de financiamento
     imobiliário setembro 2026') + o arquivo (/taxas-financiamento-imobiliario).
     Só os MESES_INDEXAVEIS_MENSAL mais recentes são indexáveis. Retorna as URLs
@@ -2651,7 +2651,8 @@ def gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, histori
             </table>
         </div>
         <p class="text-slate-500 text-[11px] mt-3">* Financiando R$ 400.000 (imóvel de R$ 500.000 com 20% de entrada) em 360 meses, sem seguros e tarifas, na taxa do mês. Taxas: média mensal contratada, <a href="{FONTE_BACEN_URL}" rel="noopener" class="underline">Banco Central do Brasil</a>. BRB e Poupex não são cobertos pelo relatório. Veja <a href="metodologia" class="underline">como calculamos</a>.</p>
-        <p class="text-slate-400 text-sm mt-6">{vizinhos}</p>
+        <p class="text-slate-400 text-sm mt-6 mb-8">{vizinhos}</p>
+        {mini_simulador(taxas_atuais, titulo="Simule hoje, com as taxas mais recentes")}
         <section class="mt-12 space-y-3">
             <h2 class="text-2xl font-serif text-white mb-2">Perguntas frequentes</h2>
             {_faq_html(faq)}
@@ -2689,7 +2690,8 @@ def gerar_paginas_mensais(pasta_saida, dominio, data_ultima_atualizacao, histori
     <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10 w-full flex-grow">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight">Taxas de financiamento imobiliário mês a mês</h1>
         <p class="text-slate-300 text-base font-light leading-relaxed mb-8">A taxa média efetivamente contratada de cada banco, todo mês, desde {nome_mes(meses[0])}, segundo o Banco Central. Atualizado em {data_br}. Para baixar a série completa, veja os <a href="dados-abertos" class="text-emerald-400 underline">dados abertos</a>.</p>
-        <ul class="space-y-3 text-sm">{itens}</ul>
+        {mini_simulador(taxas_atuais, titulo="Simule hoje, com as taxas mais recentes")}
+        <ul class="space-y-3 text-sm mt-8">{itens}</ul>
         <p class="text-slate-400 text-sm mt-10"><a href="comparador-bancos" class="text-emerald-400 underline">Comparador de bancos</a> · <a href="metodologia" class="text-emerald-400 underline">Metodologia</a></p>
     </main>
     {_footer_comparacao()}
@@ -2913,7 +2915,8 @@ def gerar_paginas_renda(pasta_saida, dominio, data_ultima_atualizacao, taxas_atu
     <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10 w-full flex-grow">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight">Renda para financiar um imóvel</h1>
         <p class="text-slate-300 text-base font-light leading-relaxed mb-8">Escolha o valor do imóvel e veja a renda familiar mínima por prazo e entrada, calculada com o limite de 30% da renda e a taxa mediana do mercado.</p>
-        {tabela_renda_indice}
+        {mini_simulador(taxas_atuais, destaque="renda", entrada_pct=0.2, titulo="Calcule a renda para o valor do seu imóvel")}
+        <div class="mt-8">{tabela_renda_indice}</div>
         <ul class="space-y-3 text-sm">{itens}</ul>
         <p class="text-slate-400 text-sm mt-10"><a href="financiamento-imobiliario" class="text-emerald-400 underline">Parcela por valor e prazo</a> · <a href="metodologia" class="text-emerald-400 underline">Metodologia</a></p>
     </main>
@@ -4539,7 +4542,7 @@ def gerar_pagina_sobre(pasta_saida, dominio):
     return url_canonica
 
 
-def gerar_pagina_aprenda(art, pasta_saida, dominio, data_atualizacao):
+def gerar_pagina_aprenda(art, pasta_saida, dominio, data_atualizacao, taxas_atuais=None):
     """Página de conteúdo evergreen (educativo, sem calculadora) — segunda
     camada de profundidade de conteúdo, mesmo padrão implementado em
     paralelo no projeto irmão de veículos (13/set/2026, pedido explícito
@@ -4578,6 +4581,7 @@ def gerar_pagina_aprenda(art, pasta_saida, dominio, data_atualizacao):
             {bloco_fontes}
         </div>
         <p class="text-xs text-slate-400 mt-4">Texto atualizado em {lastmod.data_br(data_guia_iso)}. Conteúdo educativo da Datalab Global (<a href="/sobre" class="underline">quem somos</a> · <a href="/metodologia" class="underline">como calculamos</a>); não é recomendação de crédito.</p>
+        <div class="mt-8">{mini_simulador(taxas_atuais, titulo="Faça a conta com os seus números")}</div>
         <div class="flex flex-wrap gap-3 mt-8">
             <a href="{art['cta_href']}" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-3 rounded-full font-bold text-sm transition-all">{art['cta_texto']}</a>
             <a href="aprenda" class="border border-white/10 hover:border-emerald-500/50 px-6 py-3 rounded-full font-bold text-sm transition-all">Ver todos os artigos</a>
