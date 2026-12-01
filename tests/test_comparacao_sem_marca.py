@@ -223,3 +223,14 @@ def test_cada_guia_recebe_varios_links_contextuais_e_paginas_novas_sao_alcancave
         assert recebidos >= 10, (art["slug"], recebidos)  # eram >= 20 com 108 páginas de comparação
     for destino in ("incorporar", "imprensa"):
         assert f'href="{destino}"' in textos["index.html"] or f'href="/{destino}"' in textos["index.html"], destino  # rodapé da home (a home nova usa links com barra)
+
+
+@pytest.mark.skipif(not gerada, reason="paginas_seo/ não gerada")
+def test_embed_nao_atribui_ao_banco_central_a_taxa_estimada():
+    """BRB e Poupex não constam no Banco Central; o rótulo do /embed dizia 'Banco Central' para todos."""
+    import gerador as g
+    html = open(os.path.join(PASTA_SAIDA, "embed.html"), encoding="utf-8").read()
+    do_bacen = g._taxas_bacen_atuais()
+    assert "estimativa de mercado, não vem do Banco Central" in html and "__DATA_BR__" not in html
+    for chave in g.BANCOS:
+        assert ('"chave": "%s"' % chave in html) and (('"est": %s' % ("false" if chave in do_bacen else "true")) in html.split('"chave": "%s"' % chave, 1)[1][:200]), chave

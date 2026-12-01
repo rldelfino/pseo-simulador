@@ -4075,7 +4075,7 @@ function calcular(ajustarEntrada) {
   var r = calcularFinanciamento(fin, meses, b.taxa);
   el('p1').textContent = fmt.format(r.p1); el('pU').textContent = fmt.format(r.pU); el('price').textContent = fmt.format(r.price);
   el('juros').textContent = fmt.format(r.jurosSac); el('fin').textContent = fmt.format(fin);
-  el('nota').textContent = 'Taxa média: ' + b.nome + ', ' + b.taxa.toFixed(2).replace('.', ',') + '% a.a. (Banco Central, __DATA_BR__).';
+  el('nota').textContent = 'Taxa média: ' + b.nome + ', ' + b.taxa.toFixed(2).replace('.', ',') + '% a.a. (' + (b.est ? 'estimativa de mercado, não vem do Banco Central' : 'média mensal do Banco Central, atualizada em __DATA_BR__') + ').';
 }
 el('banco').addEventListener('change', function () { atualizarPrazos(); calcular(true); });
 el('prazo').addEventListener('change', function () { calcular(false); });
@@ -4090,9 +4090,14 @@ atualizarPrazos(); calcular(true);
 def gerar_embed(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais):
     """/embed: simulador mínimo, sem dependências, pra ser usado em <iframe>."""
     data_br = date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')
+    # BRB e Poupex não constam no Banco Central: a taxa deles é estimativa e o rótulo não pode atribuí-la ao Banco Central.
+    do_bacen = _taxas_bacen_atuais()
+    bancos = json.loads(construir_bancos_json(taxas_atuais or {}))
+    for b in bancos:
+        b["est"] = b["chave"] not in do_bacen
     html_embed = (_TEMPLATE_EMBED
                   .replace("__JS_CALCULO__", _JS_CALCULO_EMBED)
-                  .replace("__BANCOS_JSON__", construir_bancos_json(taxas_atuais or {}))
+                  .replace("__BANCOS_JSON__", json.dumps(bancos, ensure_ascii=False))
                   .replace("__DOMINIO__", dominio)
                   .replace("__DATA_BR__", data_br))
     with open(os.path.join(pasta_saida, "embed.html"), "w", encoding="utf-8") as f:
