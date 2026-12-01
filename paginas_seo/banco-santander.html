@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador Santander: taxa de juros e financiamento 2026</title>
-    <meta name="description" content="Simulador Santander em 2026: taxa de 12,32% a.a. (média de out/2026, Banco Central), entrada a partir de 20%, até 420 meses. Calcule parcela e CET.">
+    <meta name="description" content="Taxa de juros Santander 2026: 12,32% a.a. (média de out/2026, Banco Central). Simule parcela, renda e CET na hora, sem CPF. Entrada a partir de 20%.">
     <link rel="canonical" href="https://simulador.datalabglobal.com/banco-santander" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon.ico?v=20261120" sizes="any">
@@ -13,7 +13,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261120">
     <link rel="alternate" type="application/atom+xml" title="Taxas de financiamento imobiliário por banco | Datalab Global" href="/feed.xml">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="simulador.datalabglobal.com" data-do-not-track="true"></script>
-    <script defer src="/medicao.js?v=20261129155257"></script>
+    <script defer src="/medicao.js?v=20261201104649"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,15 +22,15 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Datalab Global">
     <meta property="og:title" content="Simulador Santander: taxa de juros e financiamento 2026">
-    <meta property="og:description" content="Simulador Santander em 2026: taxa de 12,32% a.a. (média de out/2026, Banco Central), entrada a partir de 20%, até 420 meses. Calcule parcela e CET.">
+    <meta property="og:description" content="Taxa de juros Santander 2026: 12,32% a.a. (média de out/2026, Banco Central). Simule parcela, renda e CET na hora, sem CPF. Entrada a partir de 20%.">
     <meta property="og:url" content="https://simulador.datalabglobal.com/banco-santander">
     <meta property="og:image" content="https://simulador.datalabglobal.com/og-image.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Simulador Santander: taxa de juros e financiamento 2026">
-    <meta name="twitter:description" content="Simulador Santander em 2026: taxa de 12,32% a.a. (média de out/2026, Banco Central), entrada a partir de 20%, até 420 meses. Calcule parcela e CET.">
+    <meta name="twitter:description" content="Taxa de juros Santander 2026: 12,32% a.a. (média de out/2026, Banco Central). Simule parcela, renda e CET na hora, sem CPF. Entrada a partir de 20%.">
     <meta name="twitter:image" content="https://simulador.datalabglobal.com/og-image.png">
 
-    <link rel="stylesheet" href="styles.css?v=20261129155257">
+    <link rel="stylesheet" href="styles.css?v=20261201104649">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
@@ -77,8 +77,8 @@
         </div>
     </nav>
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
-        <div class="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-full pl-2 pr-4 py-1.5 mb-6">
+    <header class="py-6 md:py-10 relative z-10 text-center">
+        <div class="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-full pl-2 pr-4 py-1.5 mb-3">
             <span class="relative inline-flex items-center justify-center w-6 h-6 shrink-0">
         <img src="https://www.google.com/s2/favicons?domain=santander.com.br&sz=128" alt="Logo Santander" width="28" height="28" loading="lazy"
              class="favicon-img w-6 h-6 rounded object-contain"
@@ -88,17 +88,38 @@
             <span class="text-xs font-bold text-slate-200 tracking-wide">Santander</span>
             <span class="text-[10px] text-slate-400 uppercase tracking-widest border-l border-white/10 pl-2">Financiamento Imobiliário</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
-            Simulador de Financiamento Imobiliário Santander: Taxas e Condições
+        <h1 class="text-2xl md:text-4xl font-serif text-white leading-tight px-4">
+            Simulador de financiamento imobiliário Santander
         </h1>
-        <p class="text-slate-400 text-base md:text-lg font-light tracking-wide max-w-3xl mx-auto px-4">
-            Visão geral das condições do Santander — taxa de juros, entrada mínima e prazo — e o índice completo das nossas simulações prontas pra esse banco.
-        </p>
-        <p class="text-white text-lg md:text-xl font-medium max-w-3xl mx-auto px-4 mt-6">Taxa do Santander: 12,32% ao ano (0,97% ao mês), média contratada em outubro de 2026, segundo o Banco Central. Entrada mínima de 20% e prazo de até 420 meses.</p>
-        <p class="text-slate-600 text-[10px] uppercase tracking-widest mt-4">Taxas atualizadas em 20/11/2026 · Fonte: Banco Central do Brasil (BACEN)</p>
+        <p class="text-slate-200 text-sm md:text-lg max-w-3xl mx-auto px-4 mt-3">Taxa do Santander: 12,32% ao ano (0,97% ao mês), média contratada em outubro de 2026, segundo o Banco Central. Entrada mínima de 20% e prazo de até 420 meses.</p>
+        <p class="text-slate-500 text-[10px] uppercase tracking-widest mt-2 px-4">Taxas atualizadas em 20/11/2026 · Fonte: Banco Central do Brasil (BACEN)</p>
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        <link rel="stylesheet" href="/mini.css?v=20261201104649">
+<section class="mini" id="simule" aria-labelledby="mini-titulo" data-mini data-destaque="parcela" data-entrada-pct="" data-ref="out/2026">
+<h2 id="mini-titulo">Simule agora: Santander</h2>
+<p class="mini-lead">Sem CPF e sem cadastro: a conta é feita no seu navegador.</p>
+<div class="mini-corpo">
+<form class="mini-campos" autocomplete="off">
+<input type="hidden" name="banco" value="Santander" data-n="Santander" data-t="12.32" data-l="0.8" data-p="420" data-f="bcb">
+<label class="mini-campo"><span>Valor do imóvel (R$)</span><input name="imovel" inputmode="numeric" value="500.000"><small data-m="imovel-dica">de R$ 100 mil a R$ 3 milhões</small></label>
+<label class="mini-campo"><span>Entrada (R$)</span><input name="entrada" inputmode="numeric" value="100.000"><small data-m="entrada-dica">mínima: R$ 100.000 (20%)</small></label>
+<label class="mini-campo"><span>Prazo (anos)</span><input name="anos" inputmode="numeric" value="30"><small data-m="anos-dica">de 5 a 35 anos</small></label>
+<fieldset class="mini-campo mini-sistema"><legend>Sistema</legend><label><input type="radio" name="sistema" value="sac" checked> SAC</label><label><input type="radio" name="sistema" value="price"> Price</label></fieldset>
+</form>
+<div class="mini-res">
+<p class="mini-kicker" data-m="kicker">1ª parcela estimada</p>
+<p class="mini-grande" data-m="grande" aria-live="polite">R$ 5.003</p>
+<p class="mini-sub" data-m="sub">em 360 meses, no SAC; a parcela cai até R$ 1.122</p>
+<dl><div><dt>Total estimado ao final</dt><dd data-m="total">R$ 1.102.422</dd></div><div><dt>CET estimado ao ano</dt><dd data-m="cet">13,12%</dd></div><div><dt>Renda de referência</dt><dd data-m="terceiro">R$ 16.700</dd></div></dl>
+<a class="mini-link" data-m="link" href="/?v=500000&amp;e=100000&amp;p=30&amp;b=Santander&amp;s=sac#simulador">Abrir a simulação completa (amortização e outros bancos) →</a>
+</div>
+</div>
+<p class="mini-nota">Taxa usada: <span data-m="taxa">12,32% ao ano (média contratada, Banco Central, out/2026)</span>. Estimativa, não é oferta nem análise de crédito. A conta não inclui a TR; o CET considera seguros e tarifa estimados; a renda é a 1ª parcela dividida por 30%. <a href="/metodologia">Como calculamos</a>.</p>
+</section>
+<script defer src="/calculo_home.js?v=20261201104649"></script>
+<script defer src="/mini.js?v=20261201104649"></script>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="glass-panel-emerald rounded-2xl p-6 text-center">
                 <span class="text-emerald-400 text-2xl"><svg class="inline-block align-[-0.125em]" style="width:1em;height:1em" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span>
@@ -210,6 +231,7 @@
                 </a></div>
             </div>
         </div>
+        <div class="mt-12 text-center"><h2 class="text-xl font-serif text-white mb-3">Compare por valor do imóvel</h2><p class="text-slate-300 text-sm">Todos os bancos em 20 anos: <a href="/financiamento-imobiliario-200-mil-20-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">200 mil</a> · <a href="/financiamento-imobiliario-300-mil-20-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">300 mil</a> · <a href="/financiamento-imobiliario-400-mil-20-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">400 mil</a> · <a href="/financiamento-imobiliario-500-mil-20-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">500 mil</a> · <a href="/financiamento-imobiliario-700-mil-20-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">700 mil</a></p><p class="text-slate-300 text-sm">Todos os bancos em 30 anos: <a href="/financiamento-imobiliario-200-mil-30-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">200 mil</a> · <a href="/financiamento-imobiliario-300-mil-30-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">300 mil</a> · <a href="/financiamento-imobiliario-400-mil-30-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">400 mil</a> · <a href="/financiamento-imobiliario-500-mil-30-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">500 mil</a> · <a href="/financiamento-imobiliario-700-mil-30-anos" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">700 mil</a></p><p class="text-slate-300 text-sm">Renda necessária: <a href="/renda-para-financiar-imovel-200-mil" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">200 mil</a> · <a href="/renda-para-financiar-imovel-300-mil" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">300 mil</a> · <a href="/renda-para-financiar-imovel-500-mil" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">500 mil</a> · <a href="/renda-para-financiar-imovel-800-mil" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">800 mil</a></p></div>
 
         <div class="mt-16 bg-gradient-to-r from-emerald-600 to-emerald-900 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-[0_20px_50px_rgba(16,185,129,0.3)] border border-emerald-400/50">
             <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-[80px]"></div>
@@ -306,7 +328,7 @@
         </div>
     </footer>
 
-    <script src="calculo.js?v=20261129155257"></script>
+    <script src="calculo.js?v=20261201104649"></script>
     <script>
         window.addEventListener('DOMContentLoaded', ajustarTooltips);
     </script>
