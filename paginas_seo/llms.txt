@@ -21,3 +21,10 @@ Total de páginas no sitemap: 61
 
 ## Sobre os dados
 Taxas de juros, LTV (percentual mínimo de entrada) e prazo máximo são específicos de cada instituição financeira e atualizados mensalmente. A home calcula parcela, custo total, CET e economia pagando a mais (SAC e PRICE) para qualquer banco, valor, entrada e prazo; cada banco tem uma página própria (/banco-{banco}) com taxa, entrada mínima e prazo máximo.
+
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento de veículos](https://veiculos.datalabglobal.com/): carro novo, usado e moto com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
