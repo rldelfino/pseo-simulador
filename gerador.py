@@ -30,6 +30,7 @@ from datetime import date, datetime
 
 from bancos import BANCOS, obter_regra, nome_exibicao, corrigir_concordancia, eh_feminino
 import gerador_home
+import mini
 from icones import icone, tooltip
 import lastmod
 
@@ -891,6 +892,21 @@ def url_home_simulacao(item):
     valor = int(round(float(item['linha_original']['valor_imovel'])))
     entrada = -(-int(valor * (1 - item['regra']['ltv'])) // 1000) * 1000
     return f"/?v={valor}&amp;e={entrada}&amp;p={item['prazo_correto'] // 12}&amp;b={quote(item['banco'])}&amp;s=sac#simulador"
+
+
+def html_links_por_valor():
+    """Links das páginas de banco para as comparações por valor e prazo e para as páginas de renda (antes, algumas
+    tinham só 2 links internos: pouco para o rastreador achar e dar peso)."""
+    def link(url, texto):
+        return f'<a href="/{url}" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">{texto}</a>'
+    linhas = ""
+    for anos in ANOS_COMPARACAO:
+        itens = [link(slug_comparacao(v, anos), formatar_valor_curto(v)) for v in VALORES_COMPARACAO if pagina_comparacao_existe(v, anos)]
+        if itens:
+            linhas += f'<p class="text-slate-300 text-sm">Todos os bancos em {anos} anos: {" · ".join(itens)}</p>'
+    rendas = " · ".join(link(slug_renda(v), formatar_valor_curto(v)) for v in VALORES_RENDA)
+    return ('<div class="mt-12 text-center"><h2 class="text-xl font-serif text-white mb-3">Compare por valor do imóvel</h2>'
+            f'{linhas}<p class="text-slate-300 text-sm">Renda necessária: {rendas}</p></div>')
 
 
 def slug_hub_banco(banco):
@@ -1999,10 +2015,13 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
             f"Simulador {banco_exib}: Financiamento Imobiliário {ano_atual}",
         )
         titulo_pagina = next((t for t in candidatos_titulo if len(t) <= 60), candidatos_titulo[-1])
-        meta_description = (
-            f"Simulador {banco_exib} em {ano_atual}: taxa de {taxa_fmt}% a.a. ({referencia_taxa(banco, _historico_hubs)[0]}), "
-            f"entrada a partir de {entrada_min_pct}%, até {prazo_max} meses. Calcule parcela e CET."
-        )[:160]
+        ref_taxa = referencia_taxa(banco, _historico_hubs)[0]
+        meta_description = _escolher_que_cabe(
+            160,
+            f"Taxa de juros {banco_exib} {ano_atual}: {taxa_fmt}% a.a. ({ref_taxa}). Simule parcela, renda e CET na hora, sem CPF. Entrada a partir de {entrada_min_pct}%.",
+            f"Taxa de juros {banco_exib} {ano_atual}: {taxa_fmt}% a.a. ({ref_taxa}). Simule parcela, renda e CET na hora, sem CPF.",
+            f"Taxa {banco_exib} {ano_atual}: {taxa_fmt}% a.a. Simule parcela, renda e CET na hora, sem CPF e sem cadastro. Entrada a partir de {entrada_min_pct}%.",
+        )
 
         schema_breadcrumb = f'''{{
       "@context": "https://schema.org",
@@ -2052,23 +2071,21 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
         </div>
     </nav>
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
-        <div class="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-full pl-2 pr-4 py-1.5 mb-6">
+    <header class="py-6 md:py-10 relative z-10 text-center">
+        <div class="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-full pl-2 pr-4 py-1.5 mb-3">
             {favicon_com_fallback(url_logo_banco, banco_exib, "w-6 h-6")}
             <span class="text-xs font-bold text-slate-200 tracking-wide">{banco_exib}</span>
             <span class="text-[10px] text-slate-400 uppercase tracking-widest border-l border-white/10 pl-2">{regra['mod']}</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
-            Simulador de Financiamento Imobiliário {banco_exib}: Taxas e Condições
+        <h1 class="text-2xl md:text-4xl font-serif text-white leading-tight px-4">
+            Simulador de financiamento imobiliário {banco_exib}
         </h1>
-        <p class="text-slate-400 text-base md:text-lg font-light tracking-wide max-w-3xl mx-auto px-4">
-            Visão geral das condições do {banco_exib} — taxa de juros, entrada mínima e prazo — e o índice completo das nossas simulações prontas pra esse banco.
-        </p>
-        <p class="text-white text-lg md:text-xl font-medium max-w-3xl mx-auto px-4 mt-6">{resposta_direta}</p>
-        <p class="text-slate-600 text-[10px] uppercase tracking-widest mt-4">Taxas atualizadas em {date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')} · {texto_fonte_taxa(banco)}</p>
+        <p class="text-slate-200 text-sm md:text-lg max-w-3xl mx-auto px-4 mt-3">{resposta_direta}</p>
+        <p class="text-slate-500 text-[10px] uppercase tracking-widest mt-2 px-4">Taxas atualizadas em {date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')} · {texto_fonte_taxa(banco)}</p>
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        {mini_simulador(taxas_atuais, fixo=banco, imovel=VALOR_REF)}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="glass-panel-emerald rounded-2xl p-6 text-center">
                 <span class="text-emerald-400 text-2xl">{icone('percent')}</span>
@@ -2096,6 +2113,7 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
             <p class="text-slate-400 text-xs text-center max-w-xl mx-auto">Escolha um valor para abrir o simulador já preenchido com a taxa, a entrada mínima e o prazo do {banco_exib}. Lá você troca valor, entrada, prazo e sistema (SAC ou Price).</p>
             {blocos_prazo_html}
         </div>
+        {html_links_por_valor()}
 
         <div class="mt-16 bg-gradient-to-r from-emerald-600 to-emerald-900 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-[0_20px_50px_rgba(16,185,129,0.3)] border border-emerald-400/50">
             <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-[80px]"></div>
@@ -2689,7 +2707,7 @@ def gerar_pagina_metodologia(pasta_saida, dominio, data_ultima_atualizacao):
     quem cita o site pode apontar."""
     url = f"{dominio}/metodologia"
     data_br = date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')
-    titulo = "Metodologia: de onde vêm as taxas e os cálculos | Datalab Global"
+    titulo = "Metodologia do financiamento imobiliário: taxas e contas"
     desc = ("Como a Datalab Global obtém as taxas do Banco Central e calcula parcelas SAC e PRICE, CET e amortização. "
             "O que os números são e o que não são.")
     schema = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": titulo,
@@ -2845,6 +2863,7 @@ def gerar_paginas_renda(pasta_saida, dominio, data_ultima_atualizacao, taxas_atu
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10 w-full flex-grow">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight">Renda necessária para financiar um imóvel de {vc}</h1>
         <p class="text-slate-300 text-base font-light leading-relaxed mb-4">{resumo}</p>
+        {mini_simulador(taxas_atuais, imovel=valor, anos=base_anos, entrada_pct=0.2, destaque="renda", titulo=f"Calcule a renda para financiar {vc}")}
         <p class="text-slate-300 text-sm font-light leading-relaxed mb-8">{dica}</p>
         <h2 class="text-xl font-serif text-white mb-3">Renda mínima na SAC (parcelas decrescentes)</h2>
         {tabela("renda_sac", "p1_sac")}
@@ -3398,7 +3417,7 @@ def gerar_comparador_bancos(pasta_saida, data_ultima_atualizacao, dominio, taxas
         </div>
     </nav>
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
+    <header class="py-6 md:py-10 relative z-10 text-center">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
             Taxas de financiamento imobiliário por banco em {mes_ano}
         </h1>
@@ -3410,6 +3429,7 @@ def gerar_comparador_bancos(pasta_saida, data_ultima_atualizacao, dominio, taxas
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        {mini_simulador(taxas_atuais, imovel=VALOR_REF)}
         <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
             <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada</span><span class="flex-1 text-right">CET (referência)</span>
         </div>
@@ -3809,7 +3829,7 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
 <body class="antialiased flex flex-col min-h-screen">
     {_nav_comparacao()}
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
+    <header class="py-6 md:py-10 relative z-10 text-center">
         <p class="text-emerald-400 text-xs uppercase tracking-widest mb-3 px-4"><a href="financiamento-imobiliario" class="hover:underline">Financiamento imobiliário por valor e prazo</a></p>
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
             Financiamento imobiliário de {vc} em {anos} anos
@@ -3821,6 +3841,7 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        {mini_simulador(taxas_atuais, imovel=valor, anos=anos, titulo=f"Simule {vc} em {anos} anos com a sua entrada")}
         <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
             <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada mín.</span><span class="flex-1 text-right md:text-center">1ª parcela (SAC)</span><span class="hidden md:block flex-1 text-center">Parcela (Price)</span><span class="flex-1 text-right">CET</span>
         </div>
@@ -3923,7 +3944,7 @@ def gerar_indice_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas
 <body class="antialiased flex flex-col min-h-screen">
     {_nav_comparacao()}
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
+    <header class="py-6 md:py-10 relative z-10 text-center">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
             Financiamento imobiliário: parcela por valor e prazo
         </h1>
@@ -3934,6 +3955,7 @@ def gerar_indice_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        {mini_simulador(taxas_atuais)}
         <div class="overflow-x-auto rounded-xl border border-white/10">
             <table class="w-full text-sm text-slate-300">
                 <thead class="text-[11px] uppercase tracking-widest text-slate-400"><tr><th scope="col" class="px-3 py-2 text-left font-medium">Imóvel</th>{cab}</tr></thead>
@@ -4337,6 +4359,24 @@ def gerar_analise_do_mes(pasta_saida, dominio, data_ultima_atualizacao):
     return [url]
 
 
+def bancos_para_simulador(taxas_atuais=None, historico=None):
+    """(bancos no formato da home e do mini simulador, mês de referência da taxa do Banco Central)."""
+    taxas = taxas_atuais or {}
+    historico = historico if historico is not None else carregar_historico()
+    meses_bcb = [r["inicio_periodo"] for r in historico if _banco_tem_taxa_bacen(r["banco"])]
+    ref_curto = (MESES_PT_ABREV[int(max(meses_bcb)[5:7]) - 1] + "/" + max(meses_bcb)[:4]) if meses_bcb else "mês anterior"
+    bancos = [{"k": chave, "n": nome_exibicao(chave), "t": taxas.get(chave, dados["taxa_padrao"]), "l": dados["ltv"], "p": dados["prazo_max"],
+               "f": "bcb" if _banco_tem_taxa_bacen(chave) else "est", "h": slug_hub_banco(chave)}
+              for chave, dados in BANCOS.items()]
+    return bancos, ref_curto
+
+
+def mini_simulador(taxas_atuais=None, **opcoes):
+    """Bloco de simulador para páginas internas (ver mini.py)."""
+    bancos, ref_curto = bancos_para_simulador(taxas_atuais)
+    return mini.bloco(bancos, gerador_home.mercado(bancos), ref_curto, versao=VERSAO_BUILD, **opcoes)
+
+
 def gerar_index_home(pasta_saida, links_por_banco, data_ultima_atualizacao):
     """Home nova (20/nov/2026): simulador no estilo dos irmãos 006/007/008 (tema escuro, vidro, cartões por campo, painel de resultado,
     faixa de três números, "já tem uma proposta?", pagar a mais, tela de confirmação antes do parceiro). O HTML vem de gerador_home.py
@@ -4344,12 +4384,7 @@ def gerar_index_home(pasta_saida, links_por_banco, data_ultima_atualizacao):
     sem style nem script inline, fontes servidas pelo próprio site. As demais páginas continuam no Tailwind."""
     import shutil
     taxas = taxas_atuais_de(links_por_banco)
-    historico = carregar_historico()
-    meses_bcb = [r["inicio_periodo"] for r in historico if _banco_tem_taxa_bacen(r["banco"])]
-    ref_curto = (MESES_PT_ABREV[int(max(meses_bcb)[5:7]) - 1] + "/" + max(meses_bcb)[:4]) if meses_bcb else "mês anterior"
-    bancos = [{"k": chave, "n": nome_exibicao(chave), "t": taxas.get(chave, dados["taxa_padrao"]), "l": dados["ltv"], "p": dados["prazo_max"],
-               "f": "bcb" if _banco_tem_taxa_bacen(chave) else "est", "h": slug_hub_banco(chave)}
-              for chave, dados in BANCOS.items()]
+    bancos, ref_curto = bancos_para_simulador(taxas)
     por_slug = {a["slug"]: a for a in ARTIGOS_APRENDA}
     guias = [{"slug": sl, "titulo": por_slug[sl]["titulo_h1"], "resumo": por_slug[sl]["resumo_card"]}
              for sl in ("aprenda-sac-x-price", "aprenda-cet-iof-financiamento-imobiliario", "aprenda-amortizacao-extraordinaria",
@@ -4379,7 +4414,7 @@ def gerar_index_home(pasta_saida, links_por_banco, data_ultima_atualizacao):
     with open(os.path.join(pasta_saida, "index.html"), "w", encoding="utf-8") as f:
         f.write(corrigir_concordancia(html_home))
     aqui = os.path.dirname(os.path.abspath(__file__))
-    for origem, destino in (("home.css", "home.css"), ("home.js", "home.js"), ("calculo_home.js", "calculo_home.js"), ("menu.js", "menu.js")):
+    for origem, destino in (("home.css", "home.css"), ("home.js", "home.js"), ("calculo_home.js", "calculo_home.js"), ("menu.js", "menu.js"), ("mini.js", "mini.js"), ("mini.css", "mini.css")):
         shutil.copyfile(os.path.join(aqui, "src", origem), os.path.join(pasta_saida, destino))
 
 
@@ -5201,11 +5236,11 @@ def gerar_sitemap(urls, pasta_saida, dominio, data_ultima_atualizacao):
         arquivo = _arquivo_da_url(url, pasta_saida, dominio)
         if os.path.exists(arquivo):
             with open(arquivo, "rb") as f:
-                # os carimbos ?v=AAAAMMDDHHMMSS (css/js) mudam a cada geração e não contam como mudança da página:
+                # os carimbos ?v=AAAAMMDDHHMMSS (css/js e a imagem de compartilhamento) mudam a cada geração e não contam como mudança:
                 # tira a query inteira, então o resumo é o mesmo de antes do carimbo existir (sem bump falso de lastmod).
                 # CRLF vira LF: gerar no Windows grava CRLF no disco e o git guarda LF; sem isso o resumo muda de uma
                 # plataforma para a outra e TODAS as URLs ganham lastmod novo (visto em 17/nov/2026)
-                conteudo = re.sub(rb"\.(css|js)\?v=\d{14}", rb".\g<1>", f.read().replace(b"\r\n", b"\n"))
+                conteudo = re.sub(rb"\.(css|js|png)\?v=\d{14}", rb".\g<1>", f.read().replace(b"\r\n", b"\n"))
                 return lastmod.registrar(_MANIFESTO_LASTMOD, "url:" + url, conteudo)
         return f"{data_ultima_atualizacao}T00:00:00+00:00"
     xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

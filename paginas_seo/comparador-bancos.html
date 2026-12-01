@@ -13,7 +13,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261120">
     <link rel="alternate" type="application/atom+xml" title="Taxas de financiamento imobiliário por banco | Datalab Global" href="/feed.xml">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="simulador.datalabglobal.com" data-do-not-track="true"></script>
-    <script defer src="/medicao.js?v=20261129155257"></script>
+    <script defer src="/medicao.js?v=20261201110106"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Compare taxa, entrada mínima e CET de 11 bancos de financiamento imobiliário em novembro de 2026 e veja como as taxas evoluíram nos últimos meses.">
     <meta name="twitter:image" content="https://simulador.datalabglobal.com/og-image.png">
 
-    <link rel="stylesheet" href="styles.css?v=20261129155257">
+    <link rel="stylesheet" href="styles.css?v=20261201110106">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
@@ -69,7 +69,7 @@
         </div>
     </nav>
 
-    <header class="py-12 md:py-16 relative z-10 text-center">
+    <header class="py-6 md:py-10 relative z-10 text-center">
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
             Taxas de financiamento imobiliário por banco em novembro de 2026
         </h1>
@@ -81,6 +81,30 @@
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
+        <link rel="stylesheet" href="/mini.css?v=20261201110106">
+<section class="mini" id="simule" aria-labelledby="mini-titulo" data-mini data-destaque="parcela" data-entrada-pct="" data-ref="out/2026">
+<h2 id="mini-titulo">Simule agora, com os seus números</h2>
+<p class="mini-lead">Sem CPF e sem cadastro: a conta é feita no seu navegador.</p>
+<div class="mini-corpo">
+<form class="mini-campos" autocomplete="off">
+<label class="mini-campo mini-largo"><span>Banco</span><select name="banco"><option value="mercado" data-n="Média dos bancos" data-t="12.22" data-l="0.8" data-p="420" data-f="media">Média dos bancos (12,22% a.a.)</option><option value="Caixa" data-n="Caixa" data-t="11.97" data-l="0.8" data-p="420" data-f="bcb">Caixa (11,97% a.a.)</option><option value="Banco do Brasil" data-n="Banco do Brasil" data-t="14.42" data-l="0.8" data-p="420" data-f="bcb">Banco do Brasil (14,42% a.a.)</option><option value="Santander" data-n="Santander" data-t="12.32" data-l="0.8" data-p="420" data-f="bcb">Santander (12,32% a.a.)</option><option value="BRB" data-n="BRB" data-t="11.36" data-l="0.8" data-p="420" data-f="est">BRB (11,36% a.a.)</option><option value="Poupex" data-n="Poupex" data-t="10.8" data-l="0.9" data-p="420" data-f="est">Poupex (10,80% a.a.)</option><option value="Itau" data-n="Itaú" data-t="12.22" data-l="0.8" data-p="360" data-f="bcb">Itaú (12,22% a.a.)</option><option value="Bradesco" data-n="Bradesco" data-t="12.27" data-l="0.8" data-p="360" data-f="bcb">Bradesco (12,27% a.a.)</option><option value="Banco Inter" data-n="Banco Inter" data-t="12.97" data-l="0.8" data-p="360" data-f="bcb">Banco Inter (12,97% a.a.)</option><option value="Sicredi" data-n="Sicredi" data-t="12.23" data-l="0.8" data-p="360" data-f="bcb">Sicredi (12,23% a.a.)</option><option value="Sicoob" data-n="Sicoob" data-t="10.93" data-l="0.8" data-p="360" data-f="bcb">Sicoob (10,93% a.a.)</option><option value="Banrisul" data-n="Banrisul" data-t="10.49" data-l="0.75" data-p="360" data-f="bcb">Banrisul (10,49% a.a.)</option></select></label>
+<label class="mini-campo"><span>Valor do imóvel (R$)</span><input name="imovel" inputmode="numeric" value="500.000"><small data-m="imovel-dica">de R$ 100 mil a R$ 3 milhões</small></label>
+<label class="mini-campo"><span>Entrada (R$)</span><input name="entrada" inputmode="numeric" value="100.000"><small data-m="entrada-dica">mínima: R$ 100.000 (20%)</small></label>
+<label class="mini-campo"><span>Prazo (anos)</span><input name="anos" inputmode="numeric" value="30"><small data-m="anos-dica">de 5 a 35 anos</small></label>
+<fieldset class="mini-campo mini-sistema"><legend>Sistema</legend><label><input type="radio" name="sistema" value="sac" checked> SAC</label><label><input type="radio" name="sistema" value="price"> Price</label></fieldset>
+</form>
+<div class="mini-res">
+<p class="mini-kicker" data-m="kicker">1ª parcela estimada</p>
+<p class="mini-grande" data-m="grande" aria-live="polite">R$ 4.973</p>
+<p class="mini-sub" data-m="sub">em 360 meses, no SAC; a parcela cai até R$ 1.122</p>
+<dl><div><dt>Total estimado ao final</dt><dd data-m="total">R$ 1.097.011</dd></div><div><dt>CET estimado ao ano</dt><dd data-m="cet">13,02%</dd></div><div><dt>Renda de referência</dt><dd data-m="terceiro">R$ 16.600</dd></div></dl>
+<a class="mini-link" data-m="link" href="/?v=500000&amp;e=100000&amp;p=30&amp;b=mercado&amp;s=sac#simulador">Abrir a simulação completa (amortização e outros bancos) →</a>
+</div>
+</div>
+<p class="mini-nota">Taxa usada: <span data-m="taxa">12,22% ao ano (mediana dos bancos, out/2026)</span>. Estimativa, não é oferta nem análise de crédito. A conta não inclui a TR; o CET considera seguros e tarifa estimados; a renda é a 1ª parcela dividida por 30%. <a href="/metodologia">Como calculamos</a>.</p>
+</section>
+<script defer src="/calculo_home.js?v=20261201110106"></script>
+<script defer src="/mini.js?v=20261201110106"></script>
         <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
             <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada</span><span class="flex-1 text-right">CET (referência)</span>
         </div>

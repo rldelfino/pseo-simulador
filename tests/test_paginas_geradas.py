@@ -73,7 +73,7 @@ def test_todo_link_interno_resolve_para_pagina_existente():
     externo (http/https), ou um dos arquivos estáticos conhecidos."""
     slugs_validos = _slugs_validos()
     arquivos_estaticos = {"styles.css", "logo-full.png", "sitemap.xml", "robots.txt", "llms.txt", "feed.xml", "/", "404.html",
-                          "favicon-32.png", "favicon-192.png", "favicon.ico", "favicon.svg", "home.css", "home.js", "calculo_home.js", "menu.js", "#simulador", "apple-touch-icon.png", "og-image.png", "logo-schema.png"}
+                          "favicon-32.png", "favicon-192.png", "favicon.ico", "favicon.svg", "home.css", "home.js", "calculo_home.js", "menu.js", "mini.js", "mini.css", "#simulador", "apple-touch-icon.png", "og-image.png", "logo-schema.png"}
     faltando = []
     for nome_arquivo in _arquivos_html():
         with open(os.path.join(PASTA_SAIDA, nome_arquivo), encoding="utf-8") as f:
