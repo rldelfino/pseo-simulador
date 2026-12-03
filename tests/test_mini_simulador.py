@@ -37,7 +37,7 @@ def _bloco(html):
 
 def test_paginas_de_busca_tem_simulador():
     paginas = _paginas()
-    assert len(paginas) >= 52
+    assert len(paginas) >= 47  # 5 páginas de valor (eram 10 valor x prazo)
     for nome in paginas:
         html = _ler(nome)
         assert html.count('<section class="mini"') == 1, nome

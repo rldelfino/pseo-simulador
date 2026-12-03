@@ -142,7 +142,7 @@ def test_paginas_de_renda_existem_no_sitemap_e_com_faq_igual_ao_json_ld():
 def test_llms_full_itemlist_dataset_e_medicao_desligada():
     full = _ler("llms-full.txt")
     assert "Taxas usadas nas simulações (média do último mês fechado" in full and "% ao ano" in full and "CC BY 4.0" in full
-    comp = _ler("financiamento-imobiliario-500-mil-30-anos.html")
+    comp = _ler("financiamento-imobiliario-500-mil.html")
     assert '"ItemList"' in comp
     mensal = _ler(slug_mes(sorted({r["inicio_periodo"] for r in carregar_historico()})[-1]) + ".html")
     assert '"Dataset"' in mensal and "temporalCoverage" in mensal

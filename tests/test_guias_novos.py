@@ -52,6 +52,6 @@ def test_guia_publicado_no_sitemap_hub_e_com_fonte_oficial(slug):
 
 @pytest.mark.skipif(not gerada, reason="paginas_seo/ não gerada")
 def test_guias_recebem_links_das_paginas_de_comparacao():
-    comp = _ler("financiamento-imobiliario-500-mil-30-anos.html")
+    comp = _ler("financiamento-imobiliario-500-mil.html")
     for slug in SLUGS:
         assert f'href="{slug}"' in comp

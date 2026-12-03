@@ -24,8 +24,9 @@ gerada = os.path.isdir(PASTA_SAIDA)
 
 
 def test_slug_comparacao():
-    assert slug_comparacao(300_000, 30) == "financiamento-imobiliario-300-mil-30-anos"
-    assert slug_comparacao(1_000_000, 10) == "financiamento-imobiliario-1000-mil-10-anos"
+    # uma página por valor (20 e 30 anos lado a lado), consolidado em 03/12/2026
+    assert slug_comparacao(300_000) == slug_comparacao(300_000, 30) == "financiamento-imobiliario-300-mil"
+    assert slug_comparacao(1_000_000, 10) == "financiamento-imobiliario-1000-mil"
 
 
 def test_prazo_de_35_anos_so_com_bancos_que_oferecem():
@@ -59,10 +60,10 @@ def test_prazos_indexaveis_sao_360_e_420():
 @pytest.mark.skipif(not gerada, reason="paginas_seo/ não gerada")
 def test_paginas_de_comparacao_existem_e_estao_no_sitemap():
     sitemap = open(os.path.join(PASTA_SAIDA, "sitemap.xml"), encoding="utf-8").read()
-    esperadas = [(v, a) for v in VALORES_COMPARACAO for a in ANOS_COMPARACAO if pagina_comparacao_existe(v, a)]
-    assert len(esperadas) == 10  # enxugamento de 20/nov/2026: 5 valores x 2 prazos
-    for v, a in esperadas:
-        slug = slug_comparacao(v, a)
+    esperadas = [v for v in VALORES_COMPARACAO if any(pagina_comparacao_existe(v, a) for a in ANOS_COMPARACAO)]
+    assert len(esperadas) == 5  # 03/12/2026: uma página por valor, com 20 e 30 anos
+    for v in esperadas:
+        slug = slug_comparacao(v)
         assert os.path.exists(os.path.join(PASTA_SAIDA, slug + ".html")), slug
         assert f"/{slug}</loc>" in sitemap, slug
     assert "/financiamento-imobiliario</loc>" in sitemap
@@ -90,15 +91,13 @@ def test_paginas_de_prazo_curto_sao_noindex_e_fora_do_sitemap():
 def test_pagina_de_comparacao_tem_titulo_unico_e_numeros_proprios():
     titulos, descs = set(), set()
     for v in VALORES_COMPARACAO:
-        for a in ANOS_COMPARACAO:
-            if not pagina_comparacao_existe(v, a):
-                continue
-            html = open(os.path.join(PASTA_SAIDA, slug_comparacao(v, a) + ".html"), encoding="utf-8").read()
-            t = re.search(r"<title>(.*?)</title>", html).group(1)
-            d = re.search(r'name="description" content="(.*?)"', html).group(1)
-            assert len(t) <= 60 and len(d) <= 160 and not d.endswith(("...", "…")), (t, d)
-            titulos.add(t); descs.add(d)
-    assert len(titulos) == len(descs) == 10
+        html = open(os.path.join(PASTA_SAIDA, slug_comparacao(v) + ".html"), encoding="utf-8").read()
+        t = re.search(r"<title>(.*?)</title>", html).group(1)
+        d = re.search(r'name="description" content="(.*?)"', html).group(1)
+        assert len(t) <= 60 and len(d) <= 160 and not d.endswith(("...", "…")), (t, d)
+        titulos.add(t); descs.add(d)
+        assert 'id="prazo-20-anos"' in html and 'id="prazo-30-anos"' in html
+    assert len(titulos) == len(descs) == 5
 
 
 # ---------------------------------------------------------------------------
@@ -220,7 +219,7 @@ def test_cada_guia_recebe_varios_links_contextuais_e_paginas_novas_sao_alcancave
     textos = {n: open(os.path.join(PASTA_SAIDA, n), encoding="utf-8").read() for n in os.listdir(PASTA_SAIDA) if n.endswith(".html")}
     for art in ARTIGOS_APRENDA:
         recebidos = sum(1 for n, t in textos.items() if n != art["slug"] + ".html" and f'href="{art["slug"]}"' in t)
-        assert recebidos >= 10, (art["slug"], recebidos)  # eram >= 20 com 108 páginas de comparação
+        assert recebidos >= 6, (art["slug"], recebidos)  # eram >= 20 com 108 páginas de comparação e 10 com as 10 de valor x prazo
     for destino in ("incorporar", "imprensa"):
         assert f'href="{destino}"' in textos["index.html"] or f'href="/{destino}"' in textos["index.html"], destino  # rodapé da home (a home nova usa links com barra)
 
@@ -234,3 +233,22 @@ def test_embed_nao_atribui_ao_banco_central_a_taxa_estimada():
     assert "estimativa de mercado, não vem do Banco Central" in html and "__DATA_BR__" not in html
     for chave in g.BANCOS:
         assert ('"chave": "%s"' % chave in html) and (('"est": %s' % ("false" if chave in do_bacen else "true")) in html.split('"chave": "%s"' % chave, 1)[1][:200]), chave
+
+
+def test_analise_do_cenario_tem_numeros_proprios_e_batem_com_a_conta():
+    """Cada página de valor traz análise calculada (03/12/2026); os números não
+    podem ser iguais entre valores e têm de bater com a conta direta."""
+    from gerador import dados_analise_cenario, html_bullets_cenario, html_tabela_prazos
+    d = dados_analise_cenario(500_000, 30, None)
+    m = d["melhor"]
+    r = calcular_sac_price(m["financiado"], 360, m["taxa"], 500_000)
+    assert abs(d["juros_melhor"] - (r["total_sac"] - m["financiado"])) < 0.01
+    assert d["p1_menos_entrada"] > 0 and d["juros_menos_entrada"] > 0
+    assert 0 < d["juros_p1_pct"] < 100
+    # mais prazo = menos parcela e mais juros (mediana dos bancos)
+    p = {x["anos"]: x for x in d["prazos"]}
+    assert p[20]["p1"] > p[30]["p1"] and p[20]["juros"] < p[30]["juros"]
+    a = html_bullets_cenario(500_000, 30, None) + html_tabela_prazos(500_000, [20, 30], None)
+    b = html_bullets_cenario(300_000, 20, None) + html_tabela_prazos(300_000, [20, 30], None)
+    assert a != b and "t-prazos" in a
+    assert "style=" not in a and "<script" not in a

@@ -89,6 +89,7 @@ def test_todo_link_interno_resolve_para_pagina_existente():
                 continue
             if href.startswith("/fonts/") and os.path.isfile(os.path.join(PASTA_SAIDA, href.lstrip("/"))):  # fontes da home
                 continue
+            href = href.split("#", 1)[0] or href  # âncora de seção (#prazo-30-anos): vale a página
             href = href.split("?", 1)[0]  # 12/10: icones versionados (favicon.ico?v=...) para furar o cache de favicon do navegador
             href_normalizado = href.lstrip("/")  # "/comparador-bancos" == "comparador-bancos"
             if href in arquivos_estaticos or href_normalizado in arquivos_estaticos or href_normalizado in slugs_validos or href in slugs_validos:
