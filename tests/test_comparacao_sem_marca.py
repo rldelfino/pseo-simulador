@@ -234,3 +234,22 @@ def test_embed_nao_atribui_ao_banco_central_a_taxa_estimada():
     assert "estimativa de mercado, não vem do Banco Central" in html and "__DATA_BR__" not in html
     for chave in g.BANCOS:
         assert ('"chave": "%s"' % chave in html) and (('"est": %s' % ("false" if chave in do_bacen else "true")) in html.split('"chave": "%s"' % chave, 1)[1][:200]), chave
+
+
+def test_analise_do_cenario_tem_numeros_proprios_e_batem_com_a_conta():
+    """Piloto de diferenciação (03/12/2026): cada página valor x prazo traz uma
+    análise calculada; os números não podem ser iguais entre cenários."""
+    from gerador import dados_analise_cenario, html_analise_cenario
+    d = dados_analise_cenario(500_000, 30, None)
+    m = d["melhor"]
+    r = calcular_sac_price(m["financiado"], 360, m["taxa"], 500_000)
+    assert abs(d["juros_melhor"] - (r["total_sac"] - m["financiado"])) < 0.01
+    assert d["p1_menos_entrada"] > 0 and d["juros_menos_entrada"] > 0
+    assert 0 < d["juros_p1_pct"] < 100
+    # mais prazo = menos parcela e mais juros (mediana dos bancos)
+    p = {x["anos"]: x for x in d["prazos"]}
+    assert p[20]["p1"] > p[30]["p1"] and p[20]["juros"] < p[30]["juros"]
+    a = html_analise_cenario(500_000, 30, None)
+    b = html_analise_cenario(300_000, 20, None)
+    assert a != b and "t-analise" in a
+    assert "style=" not in a and "<script" not in a

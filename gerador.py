@@ -3726,6 +3726,93 @@ def _faq_html(perguntas):
     return blocos
 
 
+PRAZOS_ANALISE_ANOS = (15, 20, 25, 30, 35)
+
+
+def _mediana_linhas(linhas, campo):
+    return _mediana([x[campo] for x in linhas])
+
+
+def dados_analise_cenario(valor, anos, taxas_atuais):
+    """Números que só ESTE cenário (valor x prazo) tem: custo de cada prazo para o
+    mesmo valor, quanto a entrada maior poupa e quanto da 1ª parcela é juro.
+    Tudo calculado a partir das taxas atuais; nada de texto de enchimento."""
+    linhas = linhas_comparacao(valor, anos * 12, taxas_atuais)
+    melhor = linhas[0]
+    prazos = []
+    for a in PRAZOS_ANALISE_ANOS:
+        ls = linhas_comparacao(valor, a * 12, taxas_atuais)
+        if len(ls) < MIN_BANCOS_COMPARACAO:
+            continue
+        fin = _mediana_linhas(ls, "financiado")
+        tot = _mediana_linhas(ls, "total_sac")
+        prazos.append({"anos": a, "p1": _mediana_linhas(ls, "p1_sac"), "total": tot,
+                       "juros": tot - fin, "financiado": fin, "n": len(ls)})
+    # efeito de aumentar a entrada em 50 mil no banco de menor CET
+    mais_entrada = max(melhor["financiado"] - 50_000, 0)
+    r_mais = calcular_sac_price(mais_entrada, anos * 12, melhor["taxa"], valor)
+    r_base = calcular_sac_price(melhor["financiado"], anos * 12, melhor["taxa"], valor)
+    taxa_m = taxa_mensal_equivalente(melhor["taxa"])
+    juros_p1 = melhor["financiado"] * taxa_m
+    por_juros = sorted(linhas, key=lambda x: x["total_sac"] - x["financiado"])
+    return {
+        "linhas": linhas, "melhor": melhor, "prazos": prazos,
+        "juros_baixo": por_juros[0], "juros_alto": por_juros[-1],
+        "juros_melhor": melhor["total_sac"] - melhor["financiado"],
+        "custo_por_real": melhor["total_sac"] / melhor["financiado"],
+        "entrada_min": min(x["entrada_perc"] for x in linhas),
+        "entrada_max": max(x["entrada_perc"] for x in linhas),
+        "renda_min": min(x["renda"] for x in linhas), "renda_max": max(x["renda"] for x in linhas),
+        "p1_menos_entrada": r_base["p1_sac"] - r_mais["p1_sac"],
+        "juros_menos_entrada": r_base["total_sac"] - r_mais["total_sac"],
+        "juros_p1": juros_p1, "juros_p1_pct": 100 * juros_p1 / melhor["p1_sac"],
+        "amort_mes": melhor["financiado"] / (anos * 12),
+    }
+
+
+def html_analise_cenario(valor, anos, taxas_atuais):
+    d = dados_analise_cenario(valor, anos, taxas_atuais)
+    vc = formatar_valor_curto(valor)
+    m = d["melhor"]
+    jb, ja = d["juros_baixo"], d["juros_alto"]
+    corpo = ""
+    for p in d["prazos"]:
+        marca = ' <span class="text-emerald-400">(esta página)</span>' if p["anos"] == anos else ""
+        corpo += (f'<tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">{p["anos"]} anos{marca}</th>'
+                  f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["p1"])}</td>'
+                  f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["juros"])}</td>'
+                  f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["total"])}</td></tr>')
+    frase_prazo = ""
+    por_anos = {p["anos"]: p for p in d["prazos"]}
+    if 20 in por_anos and 30 in por_anos:
+        a, b = por_anos[20], por_anos[30]
+        frase_prazo = (f"Para {vc}, esticar de 20 para 30 anos baixa a 1ª parcela mediana em {formatar_reais(a['p1'] - b['p1'])} "
+                       f"({formatar_reais(a['p1'])} para {formatar_reais(b['p1'])}), mas aumenta os juros pagos em {formatar_reais(b['juros'] - a['juros'])}.")
+    return f'''<section class="mt-10" aria-labelledby="t-analise">
+            <h2 id="t-analise" class="text-2xl font-serif text-white mb-3">O que pesa no custo de financiar {vc}</h2>
+            <p class="text-slate-400 text-[11px] mb-4">Mediana dos bancos que oferecem cada prazo, com a entrada mínima de cada um, no sistema SAC. Sem seguros nem tarifas.</p>
+            <div class="overflow-x-auto rounded-xl border border-white/10">
+                <table class="w-full text-xs text-slate-300">
+                    <thead class="text-[10px] uppercase tracking-widest text-slate-400"><tr>
+                        <th scope="col" class="px-2 py-2 text-left font-medium">Prazo</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">1ª parcela</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">Juros no contrato</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">Total pago</th>
+                    </tr></thead>
+                    <tbody>{corpo}</tbody>
+                </table>
+            </div>
+            <p class="text-slate-300 text-sm font-light leading-relaxed mt-4">{frase_prazo}</p>
+            <ul class="text-slate-300 text-sm font-light leading-relaxed mt-4 space-y-2 list-disc list-inside">
+                <li>No banco de menor CET ({m["banco_exib"]}), cada R$ 1 emprestado vira R$ {_pct(d["custo_por_real"])} pagos ao fim de {anos} anos; só de juros são {formatar_reais(d["juros_melhor"])}.</li>
+                <li>Os juros do contrato vão de {formatar_reais(jb["total_sac"] - jb["financiado"])} em {jb["banco_exib"]} a {formatar_reais(ja["total_sac"] - ja["financiado"])} em {ja["banco_exib"]}, uma diferença de {formatar_reais((ja["total_sac"] - ja["financiado"]) - (jb["total_sac"] - jb["financiado"]))}. Pesam a taxa e o valor financiado de cada banco, que muda com a entrada mínima dele.</li>
+                <li>Dos {formatar_reais(m["p1_sac"])} da 1ª parcela em {m["banco_exib"]}, {formatar_reais(d["juros_p1"])} ({d["juros_p1_pct"]:.0f}%) são juros e {formatar_reais(d["amort_mes"])} amortizam a dívida; a parcela cai todo mês porque o juro incide sobre um saldo menor.</li>
+                <li>A entrada mínima varia de {d["entrada_min"]}% a {d["entrada_max"]}% do imóvel conforme o banco; dar R$ 50.000 a mais de entrada em {m["banco_exib"]} reduz a 1ª parcela em {formatar_reais(d["p1_menos_entrada"])} e o total pago em {formatar_reais(d["juros_menos_entrada"])}.</li>
+                <li>Com o limite usual de 30% da renda na parcela, a renda familiar mínima neste cenário fica entre {formatar_reais(d["renda_min"])} e {formatar_reais(d["renda_max"])}, conforme o banco.</li>
+            </ul>
+        </section>'''
+
+
 def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais, lookup_paginas):
     """Gera as páginas valor x prazo sem marca + o índice
     (financiamento-imobiliario.html). Retorna as URLs (pro sitemap)."""
@@ -3872,6 +3959,8 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
                 No menor CET, o total pago no SAC é {formatar_reais(menor_cet['total_sac'])} para {formatar_reais(menor_cet['financiado'])} financiados, com entrada de {formatar_reais(menor_cet['entrada'])}.
             </p>
         </section>
+
+        {html_analise_cenario(valor, anos, taxas_atuais)}
 
         <section class="mt-10 grid md:grid-cols-2 gap-8">
             <div>

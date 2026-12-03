@@ -13,7 +13,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261120">
     <link rel="alternate" type="application/atom+xml" title="Taxas de financiamento imobiliário por banco | Datalab Global" href="/feed.xml">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="simulador.datalabglobal.com" data-do-not-track="true"></script>
-    <script defer src="/medicao.js?v=20261201115527"></script>
+    <script defer src="/medicao.js?v=20261203114822"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Financiar 300 mil em 30 anos: 1ª parcela de R$ 2.503 a R$ 3.376 e CET de 11,40% a 15,29% a.a. em 11 bancos.">
     <meta name="twitter:image" content="https://simulador.datalabglobal.com/og-image.png">
 
-    <link rel="stylesheet" href="styles.css?v=20261201115527">
+    <link rel="stylesheet" href="styles.css?v=20261203114822">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
@@ -77,7 +77,7 @@
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
-        <link rel="stylesheet" href="/mini.css?v=20261201115527">
+        <link rel="stylesheet" href="/mini.css?v=20261203114822">
 <section class="mini" id="simule" aria-labelledby="mini-titulo" data-mini data-destaque="parcela" data-entrada-pct="" data-ref="out/2026">
 <h2 id="mini-titulo">Simule 300 mil em 30 anos com a sua entrada</h2>
 <p class="mini-lead">Sem CPF e sem cadastro: a conta é feita no seu navegador.</p>
@@ -99,8 +99,8 @@
 </div>
 <p class="mini-nota">Taxa usada: <span data-m="taxa">12,22% ao ano (mediana dos bancos, out/2026)</span>. Estimativa, não é oferta nem análise de crédito. A conta não inclui a TR; o CET considera seguros e tarifa estimados; a renda é a 1ª parcela dividida por 30%. <a href="/metodologia">Como calculamos</a>.</p>
 </section>
-<script defer src="/calculo_home.js?v=20261201115527"></script>
-<script defer src="/mini.js?v=20261201115527"></script>
+<script defer src="/calculo_home.js?v=20261203114822"></script>
+<script defer src="/mini.js?v=20261203114822"></script>
         <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
             <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada mín.</span><span class="flex-1 text-right md:text-center">1ª parcela (SAC)</span><span class="hidden md:block flex-1 text-center">Parcela (Price)</span><span class="flex-1 text-right">CET</span>
         </div>
@@ -294,6 +294,30 @@
                 O menor CET é de Banrisul (11,40% a.a.) e o maior, de Banco do Brasil (15,29% a.a.).
                 No menor CET, o total pago no SAC é R$ 564.014,91 para R$ 225.000,00 financiados, com entrada de R$ 75.000,00.
             </p>
+        </section>
+
+        <section class="mt-10" aria-labelledby="t-analise">
+            <h2 id="t-analise" class="text-2xl font-serif text-white mb-3">O que pesa no custo de financiar 300 mil</h2>
+            <p class="text-slate-400 text-[11px] mb-4">Mediana dos bancos que oferecem cada prazo, com a entrada mínima de cada um, no sistema SAC. Sem seguros nem tarifas.</p>
+            <div class="overflow-x-auto rounded-xl border border-white/10">
+                <table class="w-full text-xs text-slate-300">
+                    <thead class="text-[10px] uppercase tracking-widest text-slate-400"><tr>
+                        <th scope="col" class="px-2 py-2 text-left font-medium">Prazo</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">1ª parcela</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">Juros no contrato</th>
+                        <th scope="col" class="px-2 py-2 text-right font-medium">Total pago</th>
+                    </tr></thead>
+                    <tbody><tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">15 anos</th><td class="px-2 py-2 text-right whitespace-nowrap">R$ 3.652,07</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 209.845,29</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 449.845,29</td></tr><tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">20 anos</th><td class="px-2 py-2 text-right whitespace-nowrap">R$ 3.318,73</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 279.407,26</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 519.407,26</td></tr><tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">25 anos</th><td class="px-2 py-2 text-right whitespace-nowrap">R$ 3.118,73</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 348.969,24</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 588.969,24</td></tr><tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">30 anos <span class="text-emerald-400">(esta página)</span></th><td class="px-2 py-2 text-right whitespace-nowrap">R$ 2.985,40</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 418.531,21</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 658.531,21</td></tr><tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">35 anos</th><td class="px-2 py-2 text-right whitespace-nowrap">R$ 2.906,35</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 491.500,65</td><td class="px-2 py-2 text-right whitespace-nowrap">R$ 731.500,65</td></tr></tbody>
+                </table>
+            </div>
+            <p class="text-slate-300 text-sm font-light leading-relaxed mt-4">Para 300 mil, esticar de 20 para 30 anos baixa a 1ª parcela mediana em R$ 333,33 (R$ 3.318,73 para R$ 2.985,40), mas aumenta os juros pagos em R$ 139.123,95.</p>
+            <ul class="text-slate-300 text-sm font-light leading-relaxed mt-4 space-y-2 list-disc list-inside">
+                <li>No banco de menor CET (Banrisul), cada R$ 1 emprestado vira R$ 2,51 pagos ao fim de 30 anos; só de juros são R$ 339.014,91.</li>
+                <li>Os juros do contrato vão de R$ 339.014,91 em Banrisul a R$ 489.027,23 em Banco do Brasil, uma diferença de R$ 150.012,32. Pesam a taxa e o valor financiado de cada banco, que muda com a entrada mínima dele.</li>
+                <li>Dos R$ 2.503,20 da 1ª parcela em Banrisul, R$ 1.878,20 (75%) são juros e R$ 625,00 amortizam a dívida; a parcela cai todo mês porque o juro incide sobre um saldo menor.</li>
+                <li>A entrada mínima varia de 10% a 25% do imóvel conforme o banco; dar R$ 50.000 a mais de entrada em Banrisul reduz a 1ª parcela em R$ 556,27 e o total pago em R$ 125.336,65.</li>
+                <li>Com o limite usual de 30% da renda na parcela, a renda familiar mínima neste cenário fica entre R$ 8.350,00 e R$ 11.300,00, conforme o banco.</li>
+            </ul>
         </section>
 
         <section class="mt-10 grid md:grid-cols-2 gap-8">
