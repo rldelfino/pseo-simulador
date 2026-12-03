@@ -865,10 +865,16 @@ def formatar_reais(valor):
     return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def slug_comparacao(valor_imovel, anos):
-    """Slug da página de comparação sem marca (ex: 300000, 30 ->
-    'financiamento-imobiliario-300-mil-30-anos')."""
-    return f"financiamento-imobiliario-{int(valor_imovel) // 1000}-mil-{anos}-anos"
+def slug_comparacao(valor_imovel, anos=None):
+    """Slug da página de comparação sem marca: UMA por valor, com os prazos lado a
+    lado (ex: 300000 -> 'financiamento-imobiliario-300-mil'). `anos` é ignorado
+    (mantido só para não quebrar chamadas antigas); consolidado em 03/12/2026."""
+    return f"financiamento-imobiliario-{int(valor_imovel) // 1000}-mil"
+
+
+def url_comparacao(valor_imovel, anos=None):
+    """Link relativo da página do valor, já na seção do prazo (#prazo-30-anos)."""
+    return slug_comparacao(valor_imovel) + (f"#prazo-{anos}-anos" if anos else "")
 
 
 def bancos_com_prazo(prazo_meses):
@@ -900,10 +906,9 @@ def html_links_por_valor():
     def link(url, texto):
         return f'<a href="/{url}" class="inline-block py-2 text-emerald-400 underline hover:text-emerald-300">{texto}</a>'
     linhas = ""
-    for anos in ANOS_COMPARACAO:
-        itens = [link(slug_comparacao(v, anos), formatar_valor_curto(v)) for v in VALORES_COMPARACAO if pagina_comparacao_existe(v, anos)]
-        if itens:
-            linhas += f'<p class="text-slate-300 text-sm">Todos os bancos em {anos} anos: {" · ".join(itens)}</p>'
+    itens = [link(slug_comparacao(v), formatar_valor_curto(v)) for v in VALORES_COMPARACAO if any(pagina_comparacao_existe(v, a) for a in ANOS_COMPARACAO)]
+    if itens:
+        linhas += f'<p class="text-slate-300 text-sm">Todos os bancos, em 20 e 30 anos: {" · ".join(itens)}</p>'
     rendas = " · ".join(link(slug_renda(v), formatar_valor_curto(v)) for v in VALORES_RENDA)
     return ('<div class="mt-12 text-center"><h2 class="text-xl font-serif text-white mb-3">Compare por valor do imóvel</h2>'
             f'{linhas}<p class="text-slate-300 text-sm">Renda necessária: {rendas}</p></div>')
@@ -1107,7 +1112,7 @@ def gerar_paginas_pseo():
             link_comparacao_html = ""
             if pagina_comparacao_existe(valor_imovel, anos):
                 link_comparacao_html = (
-                    f'<a href="{slug_comparacao(valor_imovel, anos)}" class="text-emerald-400 underline hover:text-emerald-300 '
+                    f'<a href="{url_comparacao(valor_imovel, anos)}" class="text-emerald-400 underline hover:text-emerald-300 '
                     f'block mt-3 text-xs font-semibold">Comparar {valor_curto} em {anos} anos em todos os bancos →</a>'
                 )
             if ranking_bancos:
@@ -2854,7 +2859,7 @@ def gerar_paginas_renda(pasta_saida, dominio, data_ultima_atualizacao, taxas_atu
             viz.append(f'<a href="{slug_renda(valores[k + 1])}" class="underline hover:text-emerald-400">Renda para {formatar_valor_curto(valores[k + 1])} →</a>')
         comp = ""
         if pagina_comparacao_existe(valor, base_anos):
-            comp = f'<a href="{slug_comparacao(valor, base_anos)}" class="text-emerald-400 underline">Compare {vc} em {base_anos} anos em todos os bancos</a> · '
+            comp = f'<a href="{url_comparacao(valor, base_anos)}" class="text-emerald-400 underline">Compare {vc} em {base_anos} anos em todos os bancos</a> · '
         html = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -3733,6 +3738,13 @@ def _mediana_linhas(linhas, campo):
     return _mediana([x[campo] for x in linhas])
 
 
+def _lista_anos(anos_lista):
+    """[20, 30] -> '20 e 30 anos'; [20] -> '20 anos'."""
+    if len(anos_lista) == 1:
+        return f"{anos_lista[0]} anos"
+    return ", ".join(str(a) for a in anos_lista[:-1]) + f" e {anos_lista[-1]} anos"
+
+
 def dados_analise_cenario(valor, anos, taxas_atuais):
     """Números que só ESTE cenário (valor x prazo) tem: custo de cada prazo para o
     mesmo valor, quanto a entrada maior poupa e quanto da 1ª parcela é juro.
@@ -3770,26 +3782,25 @@ def dados_analise_cenario(valor, anos, taxas_atuais):
     }
 
 
-def html_analise_cenario(valor, anos, taxas_atuais):
-    d = dados_analise_cenario(valor, anos, taxas_atuais)
+def html_tabela_prazos(valor, anos_pagina, taxas_atuais):
+    """Tabela do custo de cada prazo (15 a 35 anos) para o mesmo valor, em mediana dos bancos."""
+    d = dados_analise_cenario(valor, anos_pagina[-1], taxas_atuais)
     vc = formatar_valor_curto(valor)
-    m = d["melhor"]
-    jb, ja = d["juros_baixo"], d["juros_alto"]
     corpo = ""
     for p in d["prazos"]:
-        marca = ' <span class="text-emerald-400">(esta página)</span>' if p["anos"] == anos else ""
+        marca = ' <span class="text-emerald-400">(nesta página)</span>' if p["anos"] in anos_pagina else ""
         corpo += (f'<tr class="border-t border-white/5"><th scope="row" class="px-2 py-2 text-left font-medium text-white whitespace-nowrap">{p["anos"]} anos{marca}</th>'
                   f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["p1"])}</td>'
                   f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["juros"])}</td>'
                   f'<td class="px-2 py-2 text-right whitespace-nowrap">{formatar_reais(p["total"])}</td></tr>')
-    frase_prazo = ""
     por_anos = {p["anos"]: p for p in d["prazos"]}
+    frase = ""
     if 20 in por_anos and 30 in por_anos:
         a, b = por_anos[20], por_anos[30]
-        frase_prazo = (f"Para {vc}, esticar de 20 para 30 anos baixa a 1ª parcela mediana em {formatar_reais(a['p1'] - b['p1'])} "
-                       f"({formatar_reais(a['p1'])} para {formatar_reais(b['p1'])}), mas aumenta os juros pagos em {formatar_reais(b['juros'] - a['juros'])}.")
-    return f'''<section class="mt-10" aria-labelledby="t-analise">
-            <h2 id="t-analise" class="text-2xl font-serif text-white mb-3">O que pesa no custo de financiar {vc}</h2>
+        frase = (f"Para {vc}, esticar de 20 para 30 anos baixa a 1ª parcela mediana em {formatar_reais(a['p1'] - b['p1'])} "
+                 f"({formatar_reais(a['p1'])} para {formatar_reais(b['p1'])}), mas aumenta os juros pagos em {formatar_reais(b['juros'] - a['juros'])}.")
+    return f'''<section class="mt-12" aria-labelledby="t-prazos">
+            <h2 id="t-prazos" class="text-2xl font-serif text-white mb-3">Quanto o prazo muda o custo de financiar {vc}</h2>
             <p class="text-slate-400 text-[11px] mb-4">Mediana dos bancos que oferecem cada prazo, com a entrada mínima de cada um, no sistema SAC. Sem seguros nem tarifas.</p>
             <div class="overflow-x-auto rounded-xl border border-white/10">
                 <table class="w-full text-xs text-slate-300">
@@ -3802,36 +3813,58 @@ def html_analise_cenario(valor, anos, taxas_atuais):
                     <tbody>{corpo}</tbody>
                 </table>
             </div>
-            <p class="text-slate-300 text-sm font-light leading-relaxed mt-4">{frase_prazo}</p>
-            <ul class="text-slate-300 text-sm font-light leading-relaxed mt-4 space-y-2 list-disc list-inside">
+            <p class="text-slate-300 text-sm font-light leading-relaxed mt-4">{frase}</p>
+        </section>'''
+
+
+def html_bullets_cenario(valor, anos, taxas_atuais):
+    d = dados_analise_cenario(valor, anos, taxas_atuais)
+    m = d["melhor"]
+    jb, ja = d["juros_baixo"], d["juros_alto"]
+    return f'''<ul class="text-slate-300 text-sm font-light leading-relaxed mt-4 space-y-2 list-disc list-inside">
                 <li>No banco de menor CET ({m["banco_exib"]}), cada R$ 1 emprestado vira R$ {_pct(d["custo_por_real"])} pagos ao fim de {anos} anos; só de juros são {formatar_reais(d["juros_melhor"])}.</li>
                 <li>Os juros do contrato vão de {formatar_reais(jb["total_sac"] - jb["financiado"])} em {jb["banco_exib"]} a {formatar_reais(ja["total_sac"] - ja["financiado"])} em {ja["banco_exib"]}, uma diferença de {formatar_reais((ja["total_sac"] - ja["financiado"]) - (jb["total_sac"] - jb["financiado"]))}. Pesam a taxa e o valor financiado de cada banco, que muda com a entrada mínima dele.</li>
                 <li>Dos {formatar_reais(m["p1_sac"])} da 1ª parcela em {m["banco_exib"]}, {formatar_reais(d["juros_p1"])} ({d["juros_p1_pct"]:.0f}%) são juros e {formatar_reais(d["amort_mes"])} amortizam a dívida; a parcela cai todo mês porque o juro incide sobre um saldo menor.</li>
                 <li>A entrada mínima varia de {d["entrada_min"]}% a {d["entrada_max"]}% do imóvel conforme o banco; dar R$ 50.000 a mais de entrada em {m["banco_exib"]} reduz a 1ª parcela em {formatar_reais(d["p1_menos_entrada"])} e o total pago em {formatar_reais(d["juros_menos_entrada"])}.</li>
                 <li>Com o limite usual de 30% da renda na parcela, a renda familiar mínima neste cenário fica entre {formatar_reais(d["renda_min"])} e {formatar_reais(d["renda_max"])}, conforme o banco.</li>
-            </ul>
-        </section>'''
+            </ul>'''
 
 
 def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais, lookup_paginas):
-    """Gera as páginas valor x prazo sem marca + o índice
-    (financiamento-imobiliario.html). Retorna as URLs (pro sitemap)."""
+    """Gera UMA página por valor de imóvel (20 e 30 anos lado a lado) + o índice
+    (financiamento-imobiliario.html). Antes eram 10 páginas valor x prazo que
+    dividiam ~75% do texto entre si (consolidado em 03/12/2026). Retorna as URLs (pro sitemap)."""
     urls = []
     data_br = date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y')
     url_indice = f"{dominio}/financiamento-imobiliario"
 
     for valor in VALORES_COMPARACAO:
-        for anos in ANOS_COMPARACAO:
-            if not pagina_comparacao_existe(valor, anos):
-                continue
+        anos_lista = [a for a in ANOS_COMPARACAO if pagina_comparacao_existe(valor, a)]
+        if not anos_lista:
+            continue
+        vc = formatar_valor_curto(valor)
+        vf = formatar_reais(valor)
+        slug = slug_comparacao(valor)
+        url_canonica = f"{dominio}/{slug}"
+        lista_anos = _lista_anos(anos_lista)
+        ref = linhas_comparacao(valor, anos_lista[-1] * 12, taxas_atuais)
+        todas_p1 = [x["p1_sac"] for a in anos_lista for x in linhas_comparacao(valor, a * 12, taxas_atuais)]
+        todos_cet = [x["cet"] for a in anos_lista for x in linhas_comparacao(valor, a * 12, taxas_atuais)]
+
+        titulo_pagina = f"Financiamento imobiliário de {vc} em {lista_anos} | Datalab Global"
+        meta_description = _escolher_que_cabe(
+            160,
+            f"Financiar {vc} em {lista_anos}: 1ª parcela de {_reais_inteiros(min(todas_p1))} a {_reais_inteiros(max(todas_p1))} e CET de {_pct(min(todos_cet))}% a {_pct(max(todos_cet))}% a.a. nos bancos.",
+            f"Financiar {vc} em {lista_anos}: 1ª parcela de {_reais_inteiros(min(todas_p1))} a {_reais_inteiros(max(todas_p1))} nos bancos.",
+        )
+
+        secoes = ""
+        faq = []
+        schemas_lista = []
+        for anos in anos_lista:
             prazo = anos * 12
             linhas = linhas_comparacao(valor, prazo, taxas_atuais)
             n = len(linhas)
-            vc = formatar_valor_curto(valor)
-            vf = formatar_reais(valor)
-            slug = slug_comparacao(valor, anos)
-            url_canonica = f"{dominio}/{slug}"
-
             menor_cet, maior_cet = linhas[0], linhas[-1]
             por_parcela = sorted(linhas, key=lambda x: x["p1_sac"])
             menor_p, maior_p = por_parcela[0], por_parcela[-1]
@@ -3841,22 +3874,13 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
             if n < len(BANCOS):
                 nota_prazo = (f" Só {n} dos {len(BANCOS)} bancos que acompanhamos financiam em {anos} anos;"
                               f" os demais têm prazo máximo menor e ficam de fora desta comparação.")
-
-            titulo_pagina = f"Financiamento imobiliário de {vc} em {anos} anos | Datalab Global"
-            meta_description = _escolher_que_cabe(
-                160,
-                f"Financiar {vc} em {anos} anos: 1ª parcela de {_reais_inteiros(menor_p['p1_sac'])} a {_reais_inteiros(maior_p['p1_sac'])} e CET de {_pct(menor_cet['cet'])}% a {_pct(maior_cet['cet'])}% a.a. em {n} bancos.",
-                f"Financiar {vc} em {anos} anos: 1ª parcela de {_reais_inteiros(menor_p['p1_sac'])} a {_reais_inteiros(maior_p['p1_sac'])} em {n} bancos.",
-            )
-
             linhas_html = ""
-            for i, x in enumerate(linhas, start=1):
+            for x in linhas:
                 regra = BANCOS[x["banco"]]
                 url_logo = f"https://www.google.com/s2/favicons?domain={regra['dominio_favicon']}&sz=128"
                 slug_b = lookup_paginas.get((x["banco"], float(valor), prazo)) or slug_hub_banco(x["banco"])
-                destaque = "bg-white/5 border-white/10"  # sem numeração nem destaque (ver comparador-bancos)
                 linhas_html += f'''
-        <a href="{slug_b}" class="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr] items-center gap-3 md:gap-5 p-4 rounded-xl border {destaque} hover:border-emerald-500/50 transition-all">
+        <a href="{slug_b}" class="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr] items-center gap-3 md:gap-5 p-4 rounded-xl border bg-white/5 border-white/10 hover:border-emerald-500/50 transition-all">
             <span class="flex items-center gap-2 min-w-0">
                 {favicon_com_fallback(url_logo, x['banco_exib'], "w-6 h-6")}
                 <span class="text-sm font-medium text-white truncate">{x['banco_exib']}</span>
@@ -3867,25 +3891,27 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
             <span class="hidden md:block text-center text-xs text-slate-400">{_reais_inteiros(x['p_price'])}</span>
             <span class="text-right text-sm font-bold text-emerald-400">{_pct(x['cet'])}%</span>
         </a>'''
-
-            # outros prazos para o mesmo valor
-            outros_prazos = ""
-            for a2 in ANOS_COMPARACAO:
-                if a2 == anos or not pagina_comparacao_existe(valor, a2):
-                    continue
-                l2 = linhas_comparacao(valor, a2 * 12, taxas_atuais)
-                outros_prazos += (f'<li><a href="{slug_comparacao(valor, a2)}" class="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 hover:border-emerald-500/50 text-sm text-slate-300">'
-                                  f'<span>{vc} em {a2} anos</span><span class="text-xs text-slate-400">1ª parcela a partir de {_reais_inteiros(min(x["p1_sac"] for x in l2))}</span></a></li>')
-            # valores próximos no mesmo prazo
-            vizinhos = ""
-            for dv in (-100_000, -50_000, 50_000, 100_000):
-                v2 = valor + dv
-                if pagina_comparacao_existe(v2, anos):
-                    l2 = linhas_comparacao(v2, prazo, taxas_atuais)
-                    vizinhos += (f'<li><a href="{slug_comparacao(v2, anos)}" class="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 hover:border-emerald-500/50 text-sm text-slate-300">'
-                                 f'<span>{formatar_valor_curto(v2)} em {anos} anos</span><span class="text-xs text-slate-400">1ª parcela a partir de {_reais_inteiros(min(x["p1_sac"] for x in l2))}</span></a></li>')
-
-            faq = [
+            secoes += f'''
+        <section id="prazo-{anos}-anos" class="mt-12 scroll-mt-24" aria-labelledby="t-prazo-{anos}">
+            <h2 id="t-prazo-{anos}" class="text-2xl font-serif text-white mb-2">{vc} em {anos} anos ({prazo} meses)</h2>
+            <p class="text-slate-400 text-sm font-light mb-4">Parcela e CET para financiar {vf} em {prazo} meses, com a entrada mínima de cada um dos {n} bancos, do menor pro maior custo efetivo total.</p>
+            <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
+                <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada mín.</span><span class="flex-1 text-right md:text-center">1ª parcela (SAC)</span><span class="hidden md:block flex-1 text-center">Parcela (Price)</span><span class="flex-1 text-right">CET</span>
+            </div>
+            <div class="space-y-2">
+                {linhas_html}
+            </div>
+            <p class="text-slate-400 text-xs font-light leading-relaxed mt-4 max-w-2xl">
+                Cada linha leva à simulação completa do banco, onde você ajusta valor, entrada e prazo. A 1ª parcela do SAC considera juros e amortização; o CET inclui também seguros (MIP e DFI) e taxa de administração estimados.{nota_prazo}
+            </p>
+            <p class="text-slate-300 text-sm font-light leading-relaxed mt-4">
+                Financiando {vf} em {prazo} meses, a primeira parcela (SAC) vai de <strong class="text-white">{formatar_reais(menor_p['p1_sac'])}</strong> em {menor_p['banco_exib']} a <strong class="text-white">{formatar_reais(maior_p['p1_sac'])}</strong> em {maior_p['banco_exib']}.
+                O menor CET é de {menor_cet['banco_exib']} ({_pct(menor_cet['cet'])}% a.a.) e o maior, de {maior_cet['banco_exib']} ({_pct(maior_cet['cet'])}% a.a.).
+                No menor CET, o total pago no SAC é {formatar_reais(menor_cet['total_sac'])} para {formatar_reais(menor_cet['financiado'])} financiados, com entrada de {formatar_reais(menor_cet['entrada'])}.
+            </p>
+            {html_bullets_cenario(valor, anos, taxas_atuais)}
+        </section>'''
+            faq += [
                 (f"Qual a parcela de um financiamento imobiliário de {vc} em {anos} anos?",
                  f"No sistema SAC, a primeira parcela de {vf} em {prazo} meses vai de {formatar_reais(menor_p['p1_sac'])} ({menor_p['banco_exib']}) a {formatar_reais(maior_p['p1_sac'])} ({maior_p['banco_exib']}), e diminui a cada mês. No sistema Price, a parcela é fixa e fica entre {formatar_reais(price_min)} e {formatar_reais(price_max)}. A diferença entre os bancos vem da taxa e da entrada mínima de cada um (quanto menor a entrada, maior o valor financiado)."),
                 (f"Qual banco tem o menor CET para financiar {vc} em {anos} anos?",
@@ -3893,37 +3919,53 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
                 (f"Que renda preciso para financiar {vc} em {anos} anos?",
                  f"Os bancos costumam limitar a parcela a 30% da renda bruta. Para a primeira parcela de {formatar_reais(menor_cet['p1_sac'])} ({menor_cet['banco_exib']}, o menor CET), isso dá uma renda familiar de pelo menos {formatar_reais(menor_cet['renda'])}.{nota_prazo}"),
             ]
-            schema_faq = json.dumps({
-                "@context": "https://schema.org", "@type": "FAQPage",
-                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
-            }, ensure_ascii=False)
-            schema_breadcrumb = json.dumps({
-                "@context": "https://schema.org", "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": f"{dominio}/"},
-                    {"@type": "ListItem", "position": 2, "name": "Financiamento imobiliário por valor e prazo", "item": url_indice},
-                    {"@type": "ListItem", "position": 3, "name": f"{vc} em {anos} anos", "item": url_canonica},
-                ],
-            }, ensure_ascii=False)
-            schema_artigo = json.dumps({
-                "@context": "https://schema.org", "@type": "WebPage", "url": url_canonica,
-                "name": f"Financiamento imobiliário de {vc} em {anos} anos",
-                "dateModified": data_ultima_atualizacao,
-                "isPartOf": {"@type": "WebSite", "url": f"{dominio}/", "name": "Datalab Global"},
-                "about": {"@type": "FinancialProduct", "name": "Financiamento imobiliário"},
-            }, ensure_ascii=False)
-            schema_lista = json.dumps({
+            schemas_lista.append(json.dumps({
                 "@context": "https://schema.org", "@type": "ItemList",
                 "name": f"Bancos para financiar {vc} em {anos} anos, do menor ao maior CET",
                 "numberOfItems": len(linhas),
                 "itemListElement": [{"@type": "ListItem", "position": pos, "name": x["banco_exib"],
                                      "url": f"{dominio}/{slug_hub_banco(x['banco'])}"} for pos, x in enumerate(linhas, start=1)],
-            }, ensure_ascii=False)
+            }, ensure_ascii=False))
 
-            html_pagina = f'''<!DOCTYPE html>
+        # outros valores (todas as páginas se ligam entre si)
+        vizinhos = ""
+        for v2 in VALORES_COMPARACAO:
+            if v2 == valor:
+                continue
+            partes = []
+            for a in anos_lista:
+                if pagina_comparacao_existe(v2, a):
+                    l2 = linhas_comparacao(v2, a * 12, taxas_atuais)
+                    partes.append(f"{a} anos a partir de {_reais_inteiros(min(x['p1_sac'] for x in l2))}")
+            vizinhos += (f'<li><a href="{slug_comparacao(v2)}" class="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 hover:border-emerald-500/50 text-sm text-slate-300">'
+                         f'<span>{formatar_valor_curto(v2)}</span><span class="text-xs text-slate-400">1ª parcela: {"; ".join(partes)}</span></a></li>')
+
+        schema_faq = json.dumps({
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+        }, ensure_ascii=False)
+        schema_breadcrumb = json.dumps({
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": f"{dominio}/"},
+                {"@type": "ListItem", "position": 2, "name": "Financiamento imobiliário por valor e prazo", "item": url_indice},
+                {"@type": "ListItem", "position": 3, "name": f"{vc} em {lista_anos}", "item": url_canonica},
+            ],
+        }, ensure_ascii=False)
+        schema_artigo = json.dumps({
+            "@context": "https://schema.org", "@type": "WebPage", "url": url_canonica,
+            "name": f"Financiamento imobiliário de {vc} em {lista_anos}",
+            "dateModified": data_ultima_atualizacao,
+            "isPartOf": {"@type": "WebSite", "url": f"{dominio}/", "name": "Datalab Global"},
+            "about": {"@type": "FinancialProduct", "name": "Financiamento imobiliário"},
+        }, ensure_ascii=False)
+        ancoras = " · ".join(f'<a href="#prazo-{a}-anos" class="text-emerald-400 underline hover:text-emerald-300">{a} anos</a>' for a in anos_lista)
+        n_ref = len(ref)
+
+        html_pagina = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-{render_head_boilerplate(titulo_pagina, meta_description, url_canonica, dominio, [schema_breadcrumb, schema_faq, schema_artigo, schema_lista])}
+{render_head_boilerplate(titulo_pagina, meta_description, url_canonica, dominio, [schema_breadcrumb, schema_faq, schema_artigo] + schemas_lista)}
 </head>
 <body class="antialiased flex flex-col min-h-screen">
     {_nav_comparacao()}
@@ -3931,46 +3973,24 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
     <header class="py-6 md:py-10 relative z-10 text-center">
         <p class="text-emerald-400 text-xs uppercase tracking-widest mb-3 px-4"><a href="financiamento-imobiliario" class="hover:underline">Financiamento imobiliário por valor e prazo</a></p>
         <h1 class="text-3xl md:text-5xl font-serif text-white mb-4 leading-tight px-4">
-            Financiamento imobiliário de {vc} em {anos} anos
+            Financiamento imobiliário de {vc} em {lista_anos}
         </h1>
         <p class="text-slate-400 text-base md:text-lg font-light tracking-wide max-w-3xl mx-auto px-4">
-            Parcela e CET para financiar {vf} em {prazo} meses, com a entrada mínima de cada um dos {n} bancos, ordenado do menor pro maior custo efetivo total.
+            Parcela e CET para financiar {vf} com a entrada mínima de cada banco ({n_ref} ou mais bancos), em cada prazo, ordenado do menor pro maior custo efetivo total.
         </p>
+        <p class="text-slate-400 text-sm mt-4 px-4">Ir para: {ancoras}</p>
         <p class="text-slate-600 text-[10px] uppercase tracking-widest mt-4">Taxas atualizadas em {data_br} · {texto_fonte_taxa()}</p>
     </header>
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
-        {mini_simulador(taxas_atuais, imovel=valor, anos=anos, titulo=f"Simule {vc} em {anos} anos com a sua entrada")}
-        <div class="flex items-center gap-2 mb-4 text-[11px] text-slate-400 uppercase tracking-widest px-4">
-            <span class="flex-1">Banco</span><span class="hidden md:block flex-1 text-center">Taxa</span><span class="hidden md:block flex-1 text-center">Entrada mín.</span><span class="flex-1 text-right md:text-center">1ª parcela (SAC)</span><span class="hidden md:block flex-1 text-center">Parcela (Price)</span><span class="flex-1 text-right">CET</span>
-        </div>
-        <div class="space-y-2">
-            {linhas_html}
-        </div>
-        <p class="text-slate-400 text-xs font-light leading-relaxed mt-6 max-w-2xl">
-            Cada linha leva à simulação completa do banco, onde você ajusta valor, entrada e prazo. A 1ª parcela do SAC considera juros e amortização; o CET inclui também seguros (MIP e DFI) e taxa de administração estimados. Valores de referência: a proposta final depende da análise de crédito de cada banco.{nota_prazo}
-        </p>
+        {mini_simulador(taxas_atuais, imovel=valor, anos=anos_lista[-1], titulo=f"Simule {vc} com a sua entrada")}
+        {secoes}
 
-        <section class="mt-12">
-            <h2 class="text-2xl font-serif text-white mb-3">Resumo para {vc} em {anos} anos</h2>
-            <p class="text-slate-300 text-sm font-light leading-relaxed">
-                Financiando {vf} em {prazo} meses, a primeira parcela (SAC) vai de <strong class="text-white">{formatar_reais(menor_p['p1_sac'])}</strong> em {menor_p['banco_exib']} a <strong class="text-white">{formatar_reais(maior_p['p1_sac'])}</strong> em {maior_p['banco_exib']}.
-                O menor CET é de {menor_cet['banco_exib']} ({_pct(menor_cet['cet'])}% a.a.) e o maior, de {maior_cet['banco_exib']} ({_pct(maior_cet['cet'])}% a.a.).
-                No menor CET, o total pago no SAC é {formatar_reais(menor_cet['total_sac'])} para {formatar_reais(menor_cet['financiado'])} financiados, com entrada de {formatar_reais(menor_cet['entrada'])}.
-            </p>
-        </section>
+        {html_tabela_prazos(valor, anos_lista, taxas_atuais)}
 
-        {html_analise_cenario(valor, anos, taxas_atuais)}
-
-        <section class="mt-10 grid md:grid-cols-2 gap-8">
-            <div>
-                <h2 class="text-lg font-serif text-white mb-3">Mesmo valor, outros prazos</h2>
-                <ul class="space-y-2">{outros_prazos}</ul>
-            </div>
-            <div>
-                <h2 class="text-lg font-serif text-white mb-3">Mesmo prazo, valores próximos</h2>
-                <ul class="space-y-2">{vizinhos}</ul>
-            </div>
+        <section class="mt-10">
+            <h2 class="text-lg font-serif text-white mb-3">Outros valores de imóvel</h2>
+            <ul class="space-y-2">{vizinhos}</ul>
         </section>
 
         {_guias_html()}
@@ -3988,9 +4008,9 @@ def gerar_paginas_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxa
     {_footer_comparacao()}
 </body>
 </html>'''
-            with open(os.path.join(pasta_saida, f"{slug}.html"), "w", encoding="utf-8") as f:
-                f.write(corrigir_concordancia(html_pagina))
-            urls.append(url_canonica)
+        with open(os.path.join(pasta_saida, f"{slug}.html"), "w", encoding="utf-8") as f:
+            f.write(corrigir_concordancia(html_pagina))
+        urls.append(url_canonica)
 
     urls.append(gerar_indice_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas_atuais))
     return urls
@@ -4015,7 +4035,7 @@ def gerar_indice_comparacao(pasta_saida, dominio, data_ultima_atualizacao, taxas
         celulas = ""
         for a in anos_validos:
             l = linhas_comparacao(valor, a * 12, taxas_atuais)
-            celulas += (f'<td class="px-3 py-2 text-right"><a href="{slug_comparacao(valor, a)}" class="text-emerald-400 hover:underline">'
+            celulas += (f'<td class="px-3 py-2 text-right"><a href="{url_comparacao(valor, a)}" class="text-emerald-400 hover:underline">'
                         f'{_reais_inteiros(min(x["p1_sac"] for x in l))}</a></td>')
         corpo += f'<tr class="border-t border-white/5"><th scope="row" class="px-3 py-2 text-left font-medium text-white">{formatar_valor_curto(valor)}</th>{celulas}</tr>'
 

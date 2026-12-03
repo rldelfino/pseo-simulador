@@ -108,48 +108,48 @@
   "lastmod": "2026-12-01T14:55:35+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-banco-do-brasil": {
-  "hash": "9ea3d54f9ddfd2e84c488003fe99dcfb76e4df6f87134479033b6682e1134f7b",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "b7fa11d3dad2d32d00fb9c1ff2d6053fccddf583b92bd08ee11753a52c0db8bb",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-banco-inter": {
-  "hash": "490adcf45583a93d9b7b78ec3e28a7af5d4566ffec432415dff9de5724681730",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+  "hash": "5d65bc0abf978bbb2b4ee52a41ea0c89011d8361a5dd4ca9b1d2a009870d3072",
+  "lastmod": "2026-12-03T18:51:14+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-banrisul": {
-  "hash": "e377bed2698228e25bf61aae8bf601c31e78c0e2e0ac6f5c2a1e970166b3b83f",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+  "hash": "59ebf5a88634d2431767df298757049b5a2027d14ad9648017110363ef40fa5e",
+  "lastmod": "2026-12-03T18:51:15+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-bradesco": {
-  "hash": "a519345b14a65f33255d1cf1e91839a1e1ef608e6800adf167def1c994f26767",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+  "hash": "053892ce7e675d41a782cd7b90ebce92ea25b9436318771bfc39c3c1a536f414",
+  "lastmod": "2026-12-03T18:51:14+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-brb": {
-  "hash": "38e1f8b774adadf4424936e7019277cbc639819317b7de4ae6f0882dc36bfc9e",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "c0da4a347065834f2bb1cae48d38efe81991c28dac36ca09b4d235ae00cdc84a",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-caixa": {
-  "hash": "b1dd624f67078e36098ff8b7cf400a4d6831d046f1d4b7b14d655a952e7f3e15",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "d16f44608a4f7cd95e818b8dd147cdd37db5dfed6505b504077fc6f22c44abe6",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-itau": {
-  "hash": "398bda7f6e484c849e7694d785dda90f9892d96d5ecbc29c30ed5b5b6772fa3c",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "7909230807ecabdccbcf7553454ed6b2f851a3c756245f539702d2150dc5f080",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-poupex": {
-  "hash": "5242ec22d3cf7f095b90cc24097639f4d050983df1a59cdb758997602c90ade7",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "803995dce6572265658fbaf968514c666e655709f3617c7f46c9a484b787eb7d",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-santander": {
-  "hash": "33e4f8e23402cc4cce3d40e85050b45aea2c648e5dab94c62b902cad553e39cb",
-  "lastmod": "2026-12-01T13:46:31+00:00"
+  "hash": "cd5c932f415e25ade6c1fb3e78a01a9b53ec7ab7ddf8016d8c4678924dddb19c",
+  "lastmod": "2026-12-03T18:51:13+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-sicoob": {
-  "hash": "56690c0fc2d16f3fdc98f02f875a5180c26d06901e86eb326a9956d7d4d97f79",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+  "hash": "9d5752b20628445fc3c9d28dbee736ee2f13acff6cdba59fe9464df0b2779174",
+  "lastmod": "2026-12-03T18:51:14+00:00"
  },
  "url:https://simulador.datalabglobal.com/banco-sicredi": {
-  "hash": "eb92a7b8567c12fa954b04a2dbb48975d2619a1d5607be942bea68601084d51b",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+  "hash": "81e4ef62f60228d9e1c77d1a46e87db8250c9fa8fc77b06df42c1a733fa030d9",
+  "lastmod": "2026-12-03T18:51:14+00:00"
  },
  "url:https://simulador.datalabglobal.com/comparador-bancos": {
   "hash": "b0e72f63a092be84e4a97543d9da2974c3b1939b501887d1f1a1c0697219cb88",
@@ -160,48 +160,28 @@
   "lastmod": "2026-11-29T18:45:41+00:00"
  },
  "url:https://simulador.datalabglobal.com/financiamento-imobiliario": {
-  "hash": "0cd009ebcc8904ae365de5b8416f5ca052cb5ab36ed957f210fcd3f478ad4ceb",
-  "lastmod": "2026-12-01T13:46:33+00:00"
+  "hash": "3c0a86acf8c06845280bc10456de36474f0542cd7fc6dd1a694b3a1492849120",
+  "lastmod": "2026-12-03T18:51:16+00:00"
  },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-200-mil-20-anos": {
-  "hash": "69411635a18422c79358d01f67e7e256ec39a674802f471ad6a4266e45a3399e",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+ "url:https://simulador.datalabglobal.com/financiamento-imobiliario-200-mil": {
+  "hash": "b1bed6cfacfb4a8b9aefb42d51cde3e6071107b054b63b3d330945e966683d07",
+  "lastmod": "2026-12-03T18:51:15+00:00"
  },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-200-mil-30-anos": {
-  "hash": "926639f210a40c3ed45cd6cef252f8ed5649e91e8593952f9e2382c6470a7117",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+ "url:https://simulador.datalabglobal.com/financiamento-imobiliario-300-mil": {
+  "hash": "57b8a6097428353740a74800ccf325a733ef2726df549315f9e3757aa3d1ac52",
+  "lastmod": "2026-12-03T18:51:15+00:00"
  },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-300-mil-20-anos": {
-  "hash": "20693d228a6d492c666f663f59ced82bbc3c1dd4a0b7a4a36a9916cc19750d95",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+ "url:https://simulador.datalabglobal.com/financiamento-imobiliario-400-mil": {
+  "hash": "ff81ac277bd576426580b24d4fdd5905cea039c079105611cd536ef20024a654",
+  "lastmod": "2026-12-03T18:51:16+00:00"
  },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-300-mil-30-anos": {
-  "hash": "eb01229a777d2dfbcb9594335b279ed50b3449fd0c7208910fa616daf4ade741",
-  "lastmod": "2026-12-01T13:46:32+00:00"
+ "url:https://simulador.datalabglobal.com/financiamento-imobiliario-500-mil": {
+  "hash": "1342c7b46dab7f209ebcd1151d3c138de44f3b07c9513c1a06a4ce93e5877f04",
+  "lastmod": "2026-12-03T18:51:16+00:00"
  },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-400-mil-20-anos": {
-  "hash": "adc6ed72dcf8dbf270287058655e861817a106fd1e1a13af49336136cf13780d",
-  "lastmod": "2026-12-01T13:46:32+00:00"
- },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-400-mil-30-anos": {
-  "hash": "11582bd16e4f795fe058d532ce1be24988c25eac96969d29d4be8e3cdc71cd65",
-  "lastmod": "2026-12-01T13:46:32+00:00"
- },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-500-mil-20-anos": {
-  "hash": "03743138717084625fe71f62abadaf3f6de81c059a1dfd23d1c52ba7e5bb0b68",
-  "lastmod": "2026-12-01T13:46:32+00:00"
- },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-500-mil-30-anos": {
-  "hash": "807679e1ee337417ebc8037ad7b2a9905987c5bfd8cda48d77a2a218f382c2c3",
-  "lastmod": "2026-12-01T13:46:32+00:00"
- },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-700-mil-20-anos": {
-  "hash": "ceb90992f18fa2757f7f998c078b4502978fdb7a2a92938b95cbb3d8f1269104",
-  "lastmod": "2026-12-01T13:46:33+00:00"
- },
- "url:https://simulador.datalabglobal.com/financiamento-imobiliario-700-mil-30-anos": {
-  "hash": "b260c88019196ecba2e6ebdc5d153f5d6b304d1e6a4d3bd37045e90c31dd8e4e",
-  "lastmod": "2026-12-01T13:46:33+00:00"
+ "url:https://simulador.datalabglobal.com/financiamento-imobiliario-700-mil": {
+  "hash": "8bb55d26fb3678d11cdeebd48d31d00fc9e507b7770b4f0e658dfc3975456165",
+  "lastmod": "2026-12-03T18:51:16+00:00"
  },
  "url:https://simulador.datalabglobal.com/imprensa": {
   "hash": "20cbea72f727c7ac6851a691004b9390d831e881c473b6ea8e518f33275a7b88",
@@ -220,16 +200,16 @@
   "lastmod": "2026-12-01T14:55:34+00:00"
  },
  "url:https://simulador.datalabglobal.com/renda-para-financiar-imovel-200-mil": {
-  "hash": "ab58f5d8a7a9798968bb466d2420f53e6148e5d1d8a26595b3afeffa9a6c2d65",
-  "lastmod": "2026-12-01T13:46:34+00:00"
+  "hash": "b7931c7e166f76fb8c903485839b7b2870bdc556be029b33bd8010882d83f8a4",
+  "lastmod": "2026-12-03T18:51:19+00:00"
  },
  "url:https://simulador.datalabglobal.com/renda-para-financiar-imovel-300-mil": {
-  "hash": "991536424f436703a46505ec89670e25ba4d9c45cd075181af4c67680ff59424",
-  "lastmod": "2026-12-01T13:46:34+00:00"
+  "hash": "7bf7f9a9d08dbf05b2948cc9c8eb4eee14977c267823a33dc7959e16279a6fde",
+  "lastmod": "2026-12-03T18:51:19+00:00"
  },
  "url:https://simulador.datalabglobal.com/renda-para-financiar-imovel-500-mil": {
-  "hash": "3c17627a825969a439f665de03a0114cc263bcf7d90617b000ffa60481a9de40",
-  "lastmod": "2026-12-01T13:46:34+00:00"
+  "hash": "183d9d86e1f708a8beef254b75593c3f8be04f4181253f381a26a943e2427bd3",
+  "lastmod": "2026-12-03T18:51:19+00:00"
  },
  "url:https://simulador.datalabglobal.com/renda-para-financiar-imovel-800-mil": {
   "hash": "4c7110024eadb44d48d83400925cc079508602c82a924207e291972b5afac895",
