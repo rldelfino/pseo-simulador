@@ -36,7 +36,7 @@ jobs:
           python-version: '3.10'
 
       - name: Instalar Dependências Python
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
       - name: Rodar Extrator (atualiza dados.csv com taxas/LTV/prazo)
         run: python etl_taxas.py
@@ -62,6 +62,9 @@ jobs:
 
       - name: Gerar pacote de publicação (Kaggle, Hugging Face, dados.gov.br, nota de imprensa)
         run: python publicacao.py
+
+      - name: Testes (nada é publicado se o pytest sair diferente de 0)
+        run: python -m pytest -q
 
       - name: Atualizar Site (Commit e Push)
         run: |
