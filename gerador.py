@@ -3012,7 +3012,8 @@ def gerar_medicao_js(pasta_saida):
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="financiatudo"], a[href*="proposta.api.br"]');
-    if (a && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: bloco(a) });
+    // clique interceptado pelo prefiltro.js não conta: só quem de fato segue para o parceiro
+    if (a && !e.defaultPrevented && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: a.getAttribute('data-bloco') || bloco(a) });
   }, true);
   var usou = false;
   document.addEventListener('input', function (e) {
@@ -3027,11 +3028,13 @@ def gerar_medicao_js(pasta_saida):
 
 
 def tags_medicao():
-    """<script> do Umami + medicao.js para o <head> (vazio sem UMAMI_WEBSITE_ID)."""
+    """<script>s do <head>: pré-filtro do parceiro (sempre) + Umami e medicao.js (com UMAMI_WEBSITE_ID)."""
+    prefiltro = f'    <script defer src="/prefiltro.js?v={VERSAO_BUILD}"></script>'
     if not UMAMI_WEBSITE_ID:
-        return []
+        return [prefiltro]
     host = DOMINIO.replace("https://", "")
     return [f'    <script defer src="{UMAMI_SCRIPT}" data-website-id="{UMAMI_WEBSITE_ID}" data-domains="{host}" data-do-not-track="true"></script>',
+            prefiltro,
             f'    <script defer src="/medicao.js?v={VERSAO_BUILD}"></script>']
 
 
@@ -4540,7 +4543,7 @@ def gerar_index_home(pasta_saida, links_por_banco, data_ultima_atualizacao):
     with open(os.path.join(pasta_saida, "index.html"), "w", encoding="utf-8") as f:
         f.write(corrigir_concordancia(html_home))
     aqui = os.path.dirname(os.path.abspath(__file__))
-    for origem, destino in (("home.css", "home.css"), ("home.js", "home.js"), ("calculo_home.js", "calculo_home.js"), ("menu.js", "menu.js"), ("mini.js", "mini.js"), ("mini.css", "mini.css")):
+    for origem, destino in (("home.css", "home.css"), ("home.js", "home.js"), ("calculo_home.js", "calculo_home.js"), ("menu.js", "menu.js"), ("mini.js", "mini.js"), ("mini.css", "mini.css"), ("prefiltro.js", "prefiltro.js")):
         shutil.copyfile(os.path.join(aqui, "src", origem), os.path.join(pasta_saida, destino))
 
 

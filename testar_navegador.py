@@ -234,6 +234,10 @@ def rodar(nav, nome_nav, base, perfil):
     confere(tag + "texto agnóstico sobre o parceiro", "parceiro de crédito" in pg.inner_text("#dlg-confirma") and not re.search(r"comiss|remunera|financia tudo", pg.inner_text("#dlg-confirma"), re.I))
     href = pg.get_attribute("#a-parceiro", "href")
     confere(tag + "link do parceiro é o do gerador", href == gerador.LINK_FINANCIA_TUDO, href)
+    confere(tag + "parceiro escondido antes de responder", not pg.is_visible("#a-parceiro"))
+    pg.click("label[for=q-simulando]")
+    confere(tag + "só simulando não segue", not pg.is_visible("#a-parceiro") and pg.is_visible("#q-copiar"))
+    pg.click("label[for=q-agora]")
     with ctx.expect_page() as nova:
         pg.click("#a-parceiro")
     confere(tag + "continuar abre o parceiro em outra aba", nova.value.url.rstrip("/").endswith("/f/ae4809fa-f818-4813-a93d-f0f6cb2f235c"), nova.value.url)
