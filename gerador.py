@@ -1741,7 +1741,7 @@ def gerar_paginas_pseo():
     </main>
 
     <!-- FOOTER COM SUPORTE HUMANO DISCRETO -->
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -2172,7 +2172,7 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
         </div>
     </main>
 
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -3525,7 +3525,7 @@ def gerar_comparador_bancos(pasta_saida, data_ultima_atualizacao, dominio, taxas
         </div>
     </main>
 
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -3673,6 +3673,24 @@ def _cta_comparacao(titulo):
         </div>'''
 
 
+def bloco_links_bancos():
+    """Links no corpo para TODAS as páginas de banco, em toda página com rodapé.
+
+    Por que existe (14/dez/2026): o corte de 21/11 tirou a grade e, com ela, a maior parte dos links internos
+    das páginas de banco (cada uma caiu de 166-196 páginas com link para 20), e são elas que trazem os cliques
+    do Bing. Guarda: tests/test_links_bancos.py."""
+    itens = "".join(
+        f'<li><a href="/{slug_hub_banco(banco)}" class="block bg-white/5 border border-white/10 rounded-lg px-3 py-3 '
+        f'text-sm text-slate-300 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors">'
+        f'Financiamento {nome_exibicao(banco)}</a></li>'
+        for banco in BANCOS)
+    return f'''<nav class="max-w-5xl mx-auto px-4 sm:px-6 mt-12" aria-labelledby="t-bancos">
+        <h2 id="t-bancos" class="text-white font-bold text-lg mb-4">Financiamento imobiliário por banco</h2>
+        <ul class="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">{itens}</ul>
+    </nav>
+    '''
+
+
 def bloco_outros_creditos():
     """Links no corpo (não no rodapé) para os outros simuladores: leva visitante e rastreador aos produtos novos."""
     return '''<section class="max-w-5xl mx-auto px-4 sm:px-6 mt-12" aria-labelledby="t-outros">
@@ -3699,7 +3717,7 @@ def bloco_outros_creditos():
 
 
 def _footer_comparacao():
-    return f'''{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    return f'''{bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -4220,7 +4238,8 @@ def gerar_pagina_incorporar(pasta_saida, dominio, data_ultima_atualizacao):
     url = f"{dominio}/incorporar"
     codigo = (f'<iframe src="{dominio}/embed" title="Simulador de financiamento imobiliário" '
               f'width="100%" height="560" style="border:0;max-width:520px" loading="lazy"></iframe>\n'
-              f'<p style="font-size:12px">Simulador por <a href="{dominio}/">Datalab Global</a></p>')
+              # rel="nofollow": o Google pede nofollow em link distribuído dentro de widget (blog, set/2016).
+              f'<p style="font-size:12px">Simulador por <a href="{dominio}/" rel="nofollow">Datalab Global</a></p>')
     codigo_html = codigo.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     perguntas = [
         ("O simulador para incorporar é gratuito?",
@@ -4639,7 +4658,7 @@ def gerar_pagina_sobre(pasta_saida, dominio):
         </div>
     </nav>
     {corpo}
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -4729,7 +4748,7 @@ def gerar_pagina_aprenda(art, pasta_saida, dominio, data_atualizacao, taxas_atua
         </div>
     </nav>
     {corpo}
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -4799,7 +4818,7 @@ def gerar_hub_aprenda(artigos, pasta_saida, dominio):
         </div>
     </nav>
     {corpo}
-    {bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
+    {bloco_links_bancos()}{bloco_outros_creditos()}<footer class="border-t border-white/5 py-8 mt-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-slate-600 text-xs mb-4"><a href="https://www.datalabglobal.com/" class="underline hover:text-emerald-500">Datalab Global</a> © Todos os direitos reservados. Marca de {EMPRESA_RODAPE}. <a href="https://www.datalabglobal.com/privacidade/" class="underline hover:text-emerald-500">Privacidade</a> · <a href="https://www.datalabglobal.com/termos/" class="underline hover:text-emerald-500">Termos</a> · <a href="incorporar" class="underline hover:text-emerald-500">Simulador para o seu site</a> · <a href="imprensa" class="underline hover:text-emerald-500">Imprensa</a></p>
             <div class="flex flex-wrap items-center justify-center gap-4">
