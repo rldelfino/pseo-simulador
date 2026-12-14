@@ -156,7 +156,7 @@ def test_llms_full_itemlist_dataset_e_medicao_desligada():
 
 def test_tags_de_medicao_so_com_id(monkeypatch):
     monkeypatch.setattr(gerador, "UMAMI_WEBSITE_ID", "")
-    assert gerador.tags_medicao() == []
+    assert len(gerador.tags_medicao()) == 1 and "/prefiltro.js" in gerador.tags_medicao()[0]  # sem ID fica só o pré-filtro
     monkeypatch.setattr(gerador, "UMAMI_WEBSITE_ID", "abc-123")
     tags = "".join(gerador.tags_medicao())
     assert 'data-website-id="abc-123"' in tags and 'data-do-not-track="true"' in tags and "/medicao.js" in tags

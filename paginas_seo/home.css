@@ -616,3 +616,10 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
   .bk-c{grid-column:2;grid-row:2}
 }
 .amort .tw{overflow-x:auto}
+
+/* pergunta de interesse antes de ir ao parceiro */
+dialog [hidden]{display:none}
+.quando{border:0;margin:14px 0 8px;padding:0;min-width:0}
+.quando legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg.s3 label{font-size:13px;padding:6px 4px;line-height:1.2}

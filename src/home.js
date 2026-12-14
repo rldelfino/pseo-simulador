@@ -231,7 +231,9 @@
     clearTimeout(timerUrl);
     timerUrl = setTimeout(function () { try { window.history.replaceState(null, '', enderecoDaSimulacao(false)); } catch (e) { /* sem histórico: o botão de copiar continua valendo */ } }, 400);
   }
-  async function copiarLink() {
+  async function copiarLink(alvo) {
+    var naTela = alvo === 'q-resposta';
+    var dono = naTela ? $('dlg-confirma') : document.body; // fora do diálogo modal não dá para selecionar
     var url = enderecoDaSimulacao(true), ok = false;
     try { window.history.replaceState(null, '', enderecoDaSimulacao(false)); } catch (e) { /* ignora */ }
     try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); ok = true; } } catch (e) { /* plano B abaixo */ }
@@ -239,13 +241,15 @@
       try {
         var t = document.createElement('textarea');
         t.value = url; t.setAttribute('readonly', ''); t.className = 'sr';
-        document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); document.body.removeChild(t);
+        dono.appendChild(t); t.select(); ok = document.execCommand('copy'); dono.removeChild(t);
       } catch (e) { ok = false; }
     }
-    var msg = $('msg-copiado');
+    var msg = $(naTela ? 'q-resposta' : 'msg-copiado');
     msg.textContent = ok ? 'Link copiado. Quem abrir vê esta mesma simulação.' : 'Não deu para copiar sozinho. O link já está na barra de endereço do navegador.';
-    clearTimeout(timerCopiado);
-    timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    if (!naTela) {
+      clearTimeout(timerCopiado);
+      timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    }
     evento('copiou-link', { banco: estado.banco, prazo: estado.anos });
   }
 
@@ -447,7 +451,7 @@
     $('range-quando').addEventListener('input', function (e) { estado.quando = Number(e.target.value); mexeuAmort(); desenhar(); });
     ligarBanco();
     ligarPrazo();
-    $('btn-copiar').addEventListener('click', copiarLink);
+    $('btn-copiar').addEventListener('click', function () { copiarLink(); });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="sistema"]'), function (rd) {
       rd.addEventListener('change', function (e) { estado.sistema = e.target.value; interagiu(); desenhar(); });
     });
@@ -466,6 +470,23 @@
     });
     dlg.addEventListener('close', devolverFoco);
     $('btn-voltar').addEventListener('click', fechar);
+    // Só segue para o parceiro quem diz que pretende contratar; quem está só simulando leva o link para voltar depois.
+    var AVISOS = {
+      agora: 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      '30dias': 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      simulando: 'Sem problema. Guarde o link desta simulação e volte quando for contratar.'
+    };
+    var contadas = {};
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="quando"]'), function (rd) {
+      rd.addEventListener('change', function (e) {
+        var v = e.target.value;
+        $('q-seguir').hidden = v === 'simulando';
+        $('q-copiar').hidden = v !== 'simulando';
+        $('q-resposta').textContent = AVISOS[v];
+        if (!contadas[v]) { contadas[v] = true; evento('intencao-' + v, { prazo: estado.anos }); }
+      });
+    });
+    $('q-copiar').addEventListener('click', function () { copiarLink('q-resposta'); });
     dlg.addEventListener('click', function (e) {
       if (e.target !== dlg) return;
       var r = dlg.getBoundingClientRect();
