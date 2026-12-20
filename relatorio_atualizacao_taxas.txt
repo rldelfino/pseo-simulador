@@ -1,13 +1,13 @@
-Atualização de taxas — 2026-12-05
+Atualização de taxas — 2026-12-20
 ========================================
 ✅ Caixa: 11.97% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Banco do Brasil: 14.42% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Santander: 12.32% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-↪️  BRB: 11.36% a.a. (sem fonte nova hoje — mantido do cache de 2026-11-20)
+✅ Banco do Brasil: 14.05% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Santander: 12.4% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ BRB: 11.36% a.a. (encontrado agora em https://larya.com.br/blog/qual-banco-tem-a-menor-taxa-para-financiamento-imobiliario-em-2026/)
 ⚠️  Poupex: 10.8% a.a. (nenhuma fonte configurada ainda — usando valor padrão de bancos.py)
-✅ Itau: 12.22% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Bradesco: 12.27% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Banco Inter: 12.97% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Sicredi: 12.23% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Sicoob: 10.93% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
-✅ Banrisul: 10.49% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Itau: 12.41% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Bradesco: 12.65% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Banco Inter: 12.19% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Sicredi: 11.37% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Sicoob: 11.39% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)
+✅ Banrisul: 9.89% a.a. (encontrado agora em https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201)

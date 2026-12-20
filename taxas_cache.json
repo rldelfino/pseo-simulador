@@ -1,52 +1,52 @@
 {
   "BRB": {
-    "atualizado_em": "2026-11-20",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://larya.com.br/blog/qual-banco-tem-a-menor-taxa-para-financiamento-imobiliario-em-2026/",
     "taxa": 11.36
   },
   "Banco Inter": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 12.97
+    "taxa": 12.19
   },
   "Banco do Brasil": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 14.42
+    "taxa": 14.05
   },
   "Banrisul": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 10.49
+    "taxa": 9.89
   },
   "Bradesco": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 12.27
+    "taxa": 12.65
   },
   "Caixa": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
     "taxa": 11.97
   },
   "Itau": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 12.22
+    "taxa": 12.41
   },
   "Santander": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 12.32
+    "taxa": 12.4
   },
   "Sicoob": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 10.93
+    "taxa": 11.39
   },
   "Sicredi": {
-    "atualizado_em": "2026-12-05",
+    "atualizado_em": "2026-12-20",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=903201",
-    "taxa": 12.23
+    "taxa": 11.37
   }
 }
