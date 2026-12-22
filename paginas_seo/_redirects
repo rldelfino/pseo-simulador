@@ -1,47 +1,5 @@
-# Redireciona as ~508 URLs dos 4 bancos de home equity (C6 Bank, Bari,
-# Cash Me, Daycoval) removidos do produto em set/2026 — eram
-# "Crédito com Garantia de Imóvel", produto diferente de financiamento
-# de compra de imóvel, e vão virar um simulador próprio, separado.
-#
-# Sem isso, qualquer link externo/backlink/resultado de busca antigo
-# pra essas páginas batia num 404 puro — o Google Search Console já
-# começou a reportar isso como "Não encontrado (404)" no relatório de
-# indexação. 301 preserva o valor de SEO acumulado nessas páginas em
-# vez de simplesmente perdê-lo, e manda o visitante pra algo útil (o
-# comparador geral) em vez de uma página morta.
-#
-# Destino sem ".html" (achado real, 06/set/2026: o Cloudflare Pages já
-# remove a extensão automaticamente via outro 308 — apontar direto pra
-# versão sem extensão evita um segundo salto de redirecionamento em
-# cima deste). O padrão de origem com "*" já cobre tanto a URL antiga
-# com ".html" quanto sem, então não precisa de uma linha extra pra cada
-# variante da origem.
-/simulador-c6-bank-*      /comparador-bancos   301
-/simulador-bari-*         /comparador-bancos   301
-/simulador-cash-me-*      /comparador-bancos   301
-/simulador-daycoval-*     /comparador-bancos   301
-/banco-c6-bank*           /comparador-bancos   301
-/banco-bari*              /comparador-bancos   301
-/banco-cash-me*           /comparador-bancos   301
-/banco-daycoval*          /comparador-bancos   301
-
-# Enxugamento das subpáginas (20/nov/2026, AVALIACAO-SUBPAGINAS.md): a grade banco x valor x prazo (~1.680 páginas, noindex, 0 tráfego atual) e as
-# comparações, rendas e meses antigos sem demanda saíram do site. Todas as origens têm 301 para a página equivalente que ficou, em um salto só.
-# Os redirecionamentos 420 -> 360 meses de bancos com prazo máximo de 360 ficaram dentro da regra /simulador-<banco>-* (vai direto ao hub do banco).
-# Limites do Cloudflare Pages: 2.000 regras estáticas + 100 com curinga. Aqui: 119 estáticas e 19 com curinga (8 de bancos removidos + 11 da grade).
-
-# 1) grade banco x valor x prazo (~1.680 arquivos, noindex): vão para o hub do banco. 11 regras dinâmicas.
-/simulador-caixa-*  /banco-caixa  301
-/simulador-banco-do-brasil-*  /banco-banco-do-brasil  301
-/simulador-santander-*  /banco-santander  301
-/simulador-brb-*  /banco-brb  301
-/simulador-poupex-*  /banco-poupex  301
-/simulador-itau-*  /banco-itau  301
-/simulador-bradesco-*  /banco-bradesco  301
-/simulador-banco-inter-*  /banco-banco-inter  301
-/simulador-sicredi-*  /banco-sicredi  301
-/simulador-sicoob-*  /banco-sicoob  301
-/simulador-banrisul-*  /banco-banrisul  301
+# ORDEM IMPORTA: o Cloudflare Pages conta como "curinga" (máximo 100) toda regra depois da primeira com "*".
+# Regras exatas ficam sempre ANTES do bloco de curingas. Entre 21/11 e 22/12/2026 a ordem invertida deixou 48 URLs em 404.
 
 # 2) comparação sem marca: ficam 5 valores (200, 300, 400, 500, 700 mil) x 2 prazos (20 e 30 anos); o resto vai para a mais próxima (98 regras).
 # 2b) 03/12/2026: as 10 páginas valor x prazo viraram 5 (uma por valor, 20 e 30 anos lado a lado; elas dividiam ~75% do texto). As origens abaixo vão em um salto só.
@@ -178,3 +136,50 @@
 /taxas-financiamento-imobiliario-outubro-2024  /taxas-financiamento-imobiliario  301
 /taxas-financiamento-imobiliario-outubro-2025  /taxas-financiamento-imobiliario  301
 /taxas-financiamento-imobiliario-setembro-2025  /taxas-financiamento-imobiliario  301
+/taxas-financiamento-imobiliario-novembro-2025  /taxas-financiamento-imobiliario  301
+
+# --- curingas (sempre por ultimo) ---
+# Redireciona as ~508 URLs dos 4 bancos de home equity (C6 Bank, Bari,
+# Cash Me, Daycoval) removidos do produto em set/2026 — eram
+# "Crédito com Garantia de Imóvel", produto diferente de financiamento
+# de compra de imóvel, e vão virar um simulador próprio, separado.
+#
+# Sem isso, qualquer link externo/backlink/resultado de busca antigo
+# pra essas páginas batia num 404 puro — o Google Search Console já
+# começou a reportar isso como "Não encontrado (404)" no relatório de
+# indexação. 301 preserva o valor de SEO acumulado nessas páginas em
+# vez de simplesmente perdê-lo, e manda o visitante pra algo útil (o
+# comparador geral) em vez de uma página morta.
+#
+# Destino sem ".html" (achado real, 06/set/2026: o Cloudflare Pages já
+# remove a extensão automaticamente via outro 308 — apontar direto pra
+# versão sem extensão evita um segundo salto de redirecionamento em
+# cima deste). O padrão de origem com "*" já cobre tanto a URL antiga
+# com ".html" quanto sem, então não precisa de uma linha extra pra cada
+# variante da origem.
+/simulador-c6-bank-*      /comparador-bancos   301
+/simulador-bari-*         /comparador-bancos   301
+/simulador-cash-me-*      /comparador-bancos   301
+/simulador-daycoval-*     /comparador-bancos   301
+/banco-c6-bank*           /comparador-bancos   301
+/banco-bari*              /comparador-bancos   301
+/banco-cash-me*           /comparador-bancos   301
+/banco-daycoval*          /comparador-bancos   301
+
+# Enxugamento das subpáginas (20/nov/2026, AVALIACAO-SUBPAGINAS.md): a grade banco x valor x prazo (~1.680 páginas, noindex, 0 tráfego atual) e as
+# comparações, rendas e meses antigos sem demanda saíram do site. Todas as origens têm 301 para a página equivalente que ficou, em um salto só.
+# Os redirecionamentos 420 -> 360 meses de bancos com prazo máximo de 360 ficaram dentro da regra /simulador-<banco>-* (vai direto ao hub do banco).
+# Limites do Cloudflare Pages: 2.000 regras estáticas + 100 com curinga. Aqui: 119 estáticas e 19 com curinga (8 de bancos removidos + 11 da grade).
+
+# 1) grade banco x valor x prazo (~1.680 arquivos, noindex): vão para o hub do banco. 11 regras dinâmicas.
+/simulador-caixa-*  /banco-caixa  301
+/simulador-banco-do-brasil-*  /banco-banco-do-brasil  301
+/simulador-santander-*  /banco-santander  301
+/simulador-brb-*  /banco-brb  301
+/simulador-poupex-*  /banco-poupex  301
+/simulador-itau-*  /banco-itau  301
+/simulador-bradesco-*  /banco-bradesco  301
+/simulador-banco-inter-*  /banco-banco-inter  301
+/simulador-sicredi-*  /banco-sicredi  301
+/simulador-sicoob-*  /banco-sicoob  301
+/simulador-banrisul-*  /banco-banrisul  301
