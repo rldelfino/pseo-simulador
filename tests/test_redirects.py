@@ -36,3 +36,14 @@ def test_toda_pagina_removida_tem_301_de_um_salto_para_pagina_existente():
     r = cr.conferir()
     assert r["removidas"] and r["removidas"] >= 1799
     assert r["cobertas"] == r["removidas"]
+
+
+def test_mes_que_sai_da_janela_ganha_301_uma_vez(tmp_path):
+    import gerador
+    (tmp_path / "_redirects").write_bytes(b"/a  /b  301")
+    antiga = tmp_path / "taxas-financiamento-imobiliario-dezembro-2025.html"
+    antiga.write_text("x", encoding="utf-8")
+    gerador.limpar_paginas_obsoletas(str(tmp_path), "https://exemplo.test", [])
+    gerador.registrar_301_de_mes_antigo(str(tmp_path), "taxas-financiamento-imobiliario-dezembro-2025")
+    assert not antiga.exists()
+    assert cr.ler_regras(str(tmp_path / "_redirects")) == [("/a", "/b", 301), ("/taxas-financiamento-imobiliario-dezembro-2025", "/taxas-financiamento-imobiliario", 301)]

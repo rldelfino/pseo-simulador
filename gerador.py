@@ -5364,6 +5364,23 @@ _PADROES_OBSOLETOS = (
 )
 
 
+def registrar_301_de_mes_antigo(pasta_saida, slug):
+    """O mês que sai da janela de 12 ganha o 301 sozinho; sem isso a URL publicada vira 404 (novembro/2025, 20/12/2026)."""
+    caminho = os.path.join(pasta_saida, "_redirects")
+    if not os.path.exists(caminho):
+        return
+    with open(caminho, "rb") as f:
+        atual = f.read()
+    origem = f"/{slug}".encode("utf-8")
+    if any(linha.split()[:1] == [origem] for linha in atual.splitlines()):
+        return
+    fim = b"\r\n" if b"\r\n" in atual else b"\n"
+    with open(caminho, "ab") as f:
+        if atual and not atual.endswith(b"\n"):
+            f.write(fim)
+        f.write(origem + b"  /taxas-financiamento-imobiliario  301" + fim)
+
+
 def limpar_paginas_obsoletas(pasta_saida, dominio, urls_vivas):
     """Apaga de paginas_seo/ as páginas geradas por padrão que a geração atual não escreveu mais (enxugamento de 20/nov/2026).
     Só toca nos quatro padrões acima, e só se a URL não estiver no sitemap desta geração; o que sai ganha 301 em _redirects."""
@@ -5374,6 +5391,8 @@ def limpar_paginas_obsoletas(pasta_saida, dominio, urls_vivas):
             continue
         os.remove(os.path.join(pasta_saida, nome))
         apagadas += 1
+        if _PADROES_OBSOLETOS[-1].match(nome):
+            registrar_301_de_mes_antigo(pasta_saida, nome[:-len(".html")])
     if apagadas:
         print(f"🧹 {apagadas} página(s) obsoleta(s) removida(s) de '{pasta_saida}/' (têm 301 em _redirects).")
 
