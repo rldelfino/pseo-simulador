@@ -81,11 +81,19 @@ def paginas_antigas(ref=None):
     return sorted(n for n in nomes if not os.path.exists(os.path.join(PASTA, n)))
 
 
+def contadas_como_dinamicas(regras):
+    """Como o Cloudflare Pages conta: da primeira regra com curinga em diante, TODAS gastam a cota de 100; o que passa é ignorado."""
+    for i, (origem, _, _) in enumerate(regras):
+        if _dinamica(origem):
+            return len(regras) - i
+    return 0
+
+
 def conferir(ref=None):
     ref = ref or REF_ANTES
     erros = []
     regras = ler_regras()
-    din = sum(1 for o, _, _ in regras if _dinamica(o))
+    din = contadas_como_dinamicas(regras)
     est = len(regras) - din
     if est > LIMITE_ESTATICAS:
         erros.append("%d regras estáticas (limite %d)" % (est, LIMITE_ESTATICAS))

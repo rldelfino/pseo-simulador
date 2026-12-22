@@ -13,8 +13,8 @@ import conferir_redirects as cr  # noqa: E402
 
 def test_regras_dentro_dos_limites_do_cloudflare_e_todas_301():
     regras = cr.ler_regras()
-    din = [r for r in regras if cr._dinamica(r[0])]
-    assert len(regras) - len(din) <= cr.LIMITE_ESTATICAS and len(din) <= cr.LIMITE_DINAMICAS
+    din = cr.contadas_como_dinamicas(regras)
+    assert len(regras) - din <= cr.LIMITE_ESTATICAS and din <= cr.LIMITE_DINAMICAS
     assert all(r[2] == 301 for r in regras)
 
 

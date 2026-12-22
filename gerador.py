@@ -5375,10 +5375,15 @@ def registrar_301_de_mes_antigo(pasta_saida, slug):
     if any(linha.split()[:1] == [origem] for linha in atual.splitlines()):
         return
     fim = b"\r\n" if b"\r\n" in atual else b"\n"
-    with open(caminho, "ab") as f:
+    regra = origem + b"  /taxas-financiamento-imobiliario  301" + fim
+    # Antes do bloco de curingas: depois dele o Cloudflare só aceita 100 regras e ignora o resto.
+    corte = atual.find(b"# --- curingas")
+    if corte < 0:
+        corte = len(atual)
         if atual and not atual.endswith(b"\n"):
-            f.write(fim)
-        f.write(origem + b"  /taxas-financiamento-imobiliario  301" + fim)
+            regra = fim + regra
+    with open(caminho, "wb") as f:
+        f.write(atual[:corte] + regra + atual[corte:])
 
 
 def limpar_paginas_obsoletas(pasta_saida, dominio, urls_vivas):
