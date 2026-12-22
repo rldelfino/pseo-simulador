@@ -2051,6 +2051,8 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
                            f"Entrada mínima de {entrada_min_pct}% e prazo de até {prazo_max} meses.")
         faixa_html += html_serie_banco(_historico_hubs, banco, banco_exib, taxa_atual_banco)
         faixa_html += html_comparacao_mercado(banco, banco_exib, taxa_atual_banco, entrada_min_pct, prazo_max, _historico_hubs)
+        # 22/12/2026: o simulador vem depois do histórico e da comparação de taxa (antes ficava acima de tudo, desde 01/12)
+        faixa_html += mini_simulador(taxas_atuais, fixo=banco, imovel=VALOR_REF)
         faixa_html += html_requisitos_banco(banco_exib, entrada_min_pct, taxa_atual_banco, prazo_max)
         faixa_html += html_mais_sobre_banco(banco_exib, _historico_hubs)
         faixa_html += html_como_citar(f"Taxa do {banco_exib} para financiamento imobiliário", url_canonica, date.fromisoformat(data_ultima_atualizacao).strftime('%d/%m/%Y'))
@@ -2090,7 +2092,6 @@ def gerar_hub_bancos(pasta_saida, links_por_banco, data_ultima_atualizacao, domi
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-grow w-full relative z-10">
-        {mini_simulador(taxas_atuais, fixo=banco, imovel=VALOR_REF)}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="glass-panel-emerald rounded-2xl p-6 text-center">
                 <span class="text-emerald-400 text-2xl">{icone('percent')}</span>
