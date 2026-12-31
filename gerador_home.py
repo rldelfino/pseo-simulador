@@ -119,8 +119,8 @@ def defaults(ctx):
                  "No SAC a amortização é a mesma todo mês: a parcela cai porque os juros caem." % (brl(linhas[0]["juros"]), brl(pago1), pj1))
     ult = "A parcela cai todo mês, até %s na última." % brl(r["pu"])
     v = {
-        "D_BANCO_FONTE": "mediana dos bancos, BCB " + ctx["ref_curto"],
-        "D_BANCO_NOME": "Média dos bancos",
+        "D_BANCO_FONTE": "Banco Central, " + ctx["ref_curto"],
+        "D_BANCO_NOME": "Mediana dos bancos",
         "D_BANCO_HINT": "Taxa de %s ao ano (%s ao mês). Entrada mínima de 20%% e prazo de até 35 anos." % (pct(mk["t"]), pct(i * 100)),
         "D_IMOVEL": format(imovel, ",").replace(",", "."), "V_IMOVEL": str(imovel), "D_IMOVEL_RS": brl(imovel),
         "D_ENTRADA": format(entrada, ",").replace(",", "."), "V_ENTRADA": str(entrada), "V_ENTRADA_MIN": str(emin), "V_ENTRADA_MAX": str(emax),
@@ -130,6 +130,7 @@ def defaults(ctx):
         "D_KICKER": "1ª parcela estimada", "D_PARCELA": brl(r["p1"]),
         "D_SUB": "em %d meses · taxa %s a.a." % (meses, pct(mk["t"])),
         "D_ULT_HIDDEN": "", "D_ULT": ult,
+        "D_CUSTOS": "Sem seguros nem tarifa. Com eles (estimados), a 1ª parcela fica perto de %s." % brl(r["p1"] + r["financiado"] * C.TAXA_MIP_MENSAL + imovel * C.TAXA_DFI_MENSAL + C.TARIFA_ADMIN_MENSAL).replace(" ", "\u00a0"),
         "D_TOTAL": brl(r["total"]), "D_CET": pct(r["cet"]),
         "D_CK_SAC": "checked", "D_CK_PRICE": "", "D_HINT_SIS": "Cai todo mês e paga menos juros no total.",
         "D_RESUMO": "Você financia %s e paga %s no total: %s a mais em juros." % (brl(r["financiado"]), brl(r["total"]), brl(r["juros"])),

@@ -99,7 +99,8 @@ def passo(pg, m, rnd, D, bancos):
     elif a == "imovel_lixo":
         t = rnd.choice(["abc", "", "0", "-5", "1e9", "R$ 700.000,00"])
         pg.fill("#campo-imovel", t); pg.press("#campo-imovel", "Enter")
-        m.imovel = ler_numero(t)
+        if ler_numero(t) >= 1:  # vazio ou zerado: a tela mantém o valor anterior e avisa
+            m.imovel = ler_numero(t)
     elif a == "entrada":
         t = rnd.choice(["0", "5.000", "50.000", "130.000", "250.000", "600.000", "99.999.999", "xx"])
         pg.fill("#campo-entrada", t); pg.press("#campo-entrada", "Enter")

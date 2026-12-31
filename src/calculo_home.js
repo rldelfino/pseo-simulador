@@ -79,7 +79,7 @@
   function brl(v) { return 'R$ ' + brlInt.format(Math.round(v)); }
   function pct(v, casas) { return v.toLocaleString('pt-BR', { minimumFractionDigits: casas === undefined ? 2 : casas, maximumFractionDigits: casas === undefined ? 2 : casas }) + '%'; }
 
-  var api = { taxaMensal: taxaMensal, pmt: pmt, cet: cet, simular: simular, amortizarAntes: amortizarAntes, amortizacaoAnual: amortizacaoAnual, brl: brl, pct: pct };
+  var api = { custosMes: function (financiado, imovel) { return financiado * MIP + imovel * DFI + ADMIN; }, taxaMensal: taxaMensal, pmt: pmt, cet: cet, simular: simular, amortizarAntes: amortizarAntes, amortizacaoAnual: amortizacaoAnual, brl: brl, pct: pct };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   raiz.DatalabImovel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

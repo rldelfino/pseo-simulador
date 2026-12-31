@@ -41,7 +41,7 @@
 
   // ---- banco, taxa e limites ----
   function acharBanco(k) {
-    if (k === 'mercado') return { k: 'mercado', n: 'Média dos bancos', t: D.mercado.t, l: D.mercado.l, p: D.mercado.p, f: 'media' };
+    if (k === 'mercado') return { k: 'mercado', n: 'Mediana dos bancos', t: D.mercado.t, l: D.mercado.l, p: D.mercado.p, f: 'media' };
     for (var x = 0; x < D.bancos.length; x++) if (D.bancos[x].k === k) return D.bancos[x];
     return acharBanco('mercado');
   }
@@ -55,15 +55,19 @@
   function ent() { return clamp(estado.entrada, entradaMin(), entradaMax()); }
   function sac() { return estado.sistema === 'sac'; }
 
+  function avisarImovel(texto) { var m = $('msg-imovel'); m.hidden = !texto; m.textContent = texto || ''; }
+
   function ajustar() {
+    var pedido = estado.imovel;
     estado.imovel = clamp(estado.imovel, IMOVEL_MIN, IMOVEL_MAX);
+    if (estado.imovel !== pedido) avisarImovel('Este simulador vai de ' + H.brl(IMOVEL_MIN) + ' a ' + H.brl(IMOVEL_MAX) + '. Ajustamos para ' + H.brl(estado.imovel) + '.');
     estado.anos = clamp(Math.round(estado.anos), PRAZO_MIN, prazoMaxAnos());
     return ent() !== estado.entrada;
   }
 
   function fonteBanco(b) {
     if (b.f === 'bcb') return 'média contratada, BCB ' + D.ref;
-    if (b.f === 'media') return 'mediana dos bancos, BCB ' + D.ref;
+    if (b.f === 'media') return 'Banco Central, ' + D.ref;
     return 'estimativa de mercado';
   }
 
@@ -290,6 +294,9 @@
     if (!ult.hidden) ult.textContent = 'A parcela cai todo mês, até ' + H.brl(r.pu) + ' na última.';
     $('r-parcela').textContent = sem ? '—' : H.brl(r.p1);
     $('r-sub').textContent = 'em ' + meses + ' meses · taxa ' + H.pct(aa) + ' a.a.' + (taxaPropria() ? ' (sua proposta)' : '');
+    var custos = $('r-custos');
+    custos.hidden = sem;
+    if (!sem) custos.textContent = 'Sem seguros nem tarifa. Com eles (estimados), ' + (sac() ? 'a 1ª parcela fica' : 'a parcela começa') + ' perto de ' + H.brl(r.p1 + H.custosMes(r.financiado, estado.imovel)).replace(' ', '\u00a0') + '.';
     $('r-total').textContent = sem ? '—' : H.brl(r.total);
     $('r-cet').textContent = sem ? '—' : H.pct(r.cet);
     $('r-resumo').textContent = sem ? 'Reduza a entrada para ver o custo.' : 'Você financia ' + H.brl(r.financiado) + ' e paga ' + H.brl(r.total) + ' no total: ' + H.brl(r.juros) + ' a mais em juros.';
@@ -334,16 +341,21 @@
   function mexeuAmort() { if (usouAmort) return; usouAmort = true; evento('simulou-amortizacao', { prazo: estado.anos }); }
 
   function ligarCampo(id, chave, minimo, foco, aoMexer) {
-    var c = $(id), mexeu = aoMexer || interagiu;
+    var c = $(id), mexeu = aoMexer || interagiu, antes = estado[chave];
+    if (chave === 'imovel') c.addEventListener('focus', function () { antes = estado.imovel; avisarImovel(''); });
     c.addEventListener('input', function (e) { var v = lerNumero(e.target.value); if (v >= minimo) { estado[chave] = v; mexeu(); desenhar(foco); } });
-    c.addEventListener('blur', function (e) { estado[chave] = lerNumero(e.target.value); mexeu(); desenhar(); });
+    c.addEventListener('blur', function (e) {
+      // Valor do imóvel apagado ou zerado: volta o de antes e diz isso.
+      if (chave === 'imovel' && lerNumero(e.target.value) < 1) { estado.imovel = antes; desenhar(); avisarImovel('Informe o valor do imóvel. Mantivemos o valor anterior.'); return; }
+      estado[chave] = lerNumero(e.target.value); mexeu(); desenhar();
+    });
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
   }
 
   // ---- listas suspensas (banco e prazo): combobox ARIA, sem <select> ----
   var marcarPrazos = function () {};
   function ligarBanco() {
-    var btn = $('btn-banco'), lista = $('lista-banco'), caixa = $('combo-banco'), ativo = 0, itens = [{ k: 'mercado', n: 'Média dos bancos', t: D.mercado.t }].concat(D.bancos);
+    var btn = $('btn-banco'), lista = $('lista-banco'), caixa = $('combo-banco'), ativo = 0, itens = [{ k: 'mercado', n: 'Mediana dos bancos', t: D.mercado.t }].concat(D.bancos);
     itens.forEach(function (b, k) {
       var li = el('li');
       li.id = 'banco-op-' + k; li.setAttribute('role', 'option'); li.setAttribute('data-k', b.k);
@@ -446,7 +458,7 @@
     ligarCampo('campo-entrada', 'entrada', 1000, 'entrada');
     ligarCampo('campo-extra', 'extra', 1, 'extra', mexeuAmort);
     ligarCampo('campo-unico', 'unico', 1, 'unico', mexeuAmort);
-    $('range-imovel').addEventListener('input', function (e) { estado.imovel = Number(e.target.value); interagiu(); desenhar(); });
+    $('range-imovel').addEventListener('input', function (e) { avisarImovel(''); estado.imovel = Number(e.target.value); interagiu(); desenhar(); });
     $('range-entrada').addEventListener('input', function (e) { estado.entrada = Number(e.target.value); interagiu(); desenhar(); });
     $('range-quando').addEventListener('input', function (e) { estado.quando = Number(e.target.value); mexeuAmort(); desenhar(); });
     ligarBanco();
