@@ -50,7 +50,7 @@ class Ref:
 
     def banco(self, k):
         if k == "mercado":
-            return {"k": "mercado", "n": "Média dos bancos", **self.D["mercado"]}
+            return {"k": "mercado", "n": "Mediana dos bancos", **self.D["mercado"]}
         return next(b for b in self.D["bancos"] if b["k"] == k)
 
     def calc(self, imovel, entrada, anos, k, sistema, taxa_prop=0, nominal=False):

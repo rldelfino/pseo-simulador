@@ -69,6 +69,7 @@ MAIN = """  <section class="hero">
         <div class="inp"><span class="pre">R$</span><input id="campo-imovel" type="text" inputmode="numeric" autocomplete="off" value="@@D_IMOVEL@@" class="num"></div>
         <input id="range-imovel" type="range" aria-label="Valor do imóvel, controle deslizante" min="100000" max="3000000" step="10000" value="@@V_IMOVEL@@">
         <div class="slabel"><span>R$ 100 mil</span><span>R$ 3 milhões</span></div>
+        <div class="hint warn" id="msg-imovel" hidden></div>
       </div>
       <div class="f">
         <label for="campo-entrada">Entrada <span id="entrada-pct">@@D_ENTRADA_PCT@@</span></label>
@@ -108,6 +109,7 @@ MAIN = """  <section class="hero">
           <div class="big num"><span id="r-parcela">@@D_PARCELA@@</span> <small>/mês</small></div>
           <div class="dim" id="r-sub">@@D_SUB@@</div>
           <div class="dim ult" id="r-ultima" @@D_ULT_HIDDEN@@>@@D_ULT@@</div>
+          <div class="dim" id="r-custos">@@D_CUSTOS@@</div>
           <hr class="sep">
           <div class="dim lab">Total estimado ao final</div>
           <div class="mid num" id="r-total">@@D_TOTAL@@</div>
