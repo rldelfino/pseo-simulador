@@ -23,6 +23,10 @@ FALHAS = []
 TOTAL = [0]
 
 
+# Os blocos 'Detalhes' da home vêm fechados; os testes abrem todos ao carregar.
+ABRIR_DETALHES = "addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.mais').forEach(d=>d.open=true))"
+
+
 def confere(nome, cond, detalhe=""):
     TOTAL[0] += 1
     print(("OK     " if cond else "FALHOU ") + nome + ((" -> " + str(detalhe)) if (not cond or detalhe) else ""))
@@ -76,6 +80,7 @@ def bate(tag, nome, pg, r):
 def rodar(nav, nome_nav, base, perfil):
     nome, opcoes = perfil
     ctx = nav.new_context(**opcoes)
+    ctx.add_init_script(ABRIR_DETALHES)
     ctx.route("**/*umami*", lambda r_: r_.abort())
     ctx.route("**/proposta.api.br/**", lambda r_: r_.fulfill(status=200, content_type="text/html", body="<html><body>parceiro (teste)</body></html>"))
     pg = ctx.new_page()

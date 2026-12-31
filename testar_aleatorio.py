@@ -21,6 +21,10 @@ PASSOS = 60
 SESSOES = 6
 
 
+# Os blocos 'Detalhes' da home vêm fechados; os testes abrem todos ao carregar.
+ABRIR_DETALHES = "addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.mais').forEach(d=>d.open=true))"
+
+
 def numero(t):
     return int(re.sub(r"[^\d]", "", t) or 0)
 
@@ -157,6 +161,7 @@ def passo(pg, m, rnd, D, bancos):
 
 def sessao(nav, nome, base, opcoes, semente, n_sessao, bancos):
     ctx = nav.new_context(**opcoes)
+    ctx.add_init_script(ABRIR_DETALHES)
     ctx.route("**/*umami*", lambda r: r.abort())
     pg = ctx.new_page()
     erros = []
@@ -212,6 +217,7 @@ def main():
             nav = getattr(pw, nome_nav).launch()
             opcoes = {"viewport": {"width": 1280, "height": 900}} if perfil_nome == "desktop" else dict(pw.devices["iPhone 13"])
             probe = nav.new_context(**opcoes).new_page()
+            probe.add_init_script(ABRIR_DETALHES)
             probe.goto(base + "/")
             bancos = [b["k"] for b in json.loads(probe.evaluate("document.getElementById('dados-home').textContent"))["bancos"]]
             probe.close()
