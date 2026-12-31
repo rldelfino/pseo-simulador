@@ -49,7 +49,7 @@ RODAPE = """<footer class="rod">
 
 MAIN = """  <section class="hero">
     <h1>Simulador de financiamento <em>imobiliário</em></h1>
-    <p>Veja a parcela, o custo total e o CET com a taxa média de cada banco, e quanto você economiza pagando a mais.</p>
+    <p>Veja a parcela, o custo total e o CET com a taxa média de cada banco.</p>
     <div class="fine">Grátis · sem cadastro · estimativa, não proposta</div>
   </section>
 
@@ -165,18 +165,8 @@ MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">@@D_K_NOTA@@</p>
 
-  <section class="blk" aria-labelledby="t-outros">
-    <h2 id="t-outros">Outros créditos para o seu caso</h2>
-    <div class="cols3">
-      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
-      <a class="card" href="https://condominio.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="condominio"><h3>Empréstimo para condomínios</h3><p>Obra no prédio? Veja a parcela por unidade antes de levar o assunto à assembleia.</p><span class="go">Simular para o condomínio →</span></a>
-      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
-    </div>
-  </section>
-
   <section class="blk" id="bancos" aria-labelledby="t-bancos">
-    <div class="kicker">Comparação</div>
-    <h2 id="t-bancos">O mesmo financiamento em cada banco</h2>
+    <h2 id="t-bancos">Comparação entre bancos</h2>
     <p class="lead">Mesmo imóvel, mesmo prazo e a taxa média de cada banco, do menor para o maior CET. A entrada e o prazo são ajustados ao limite de cada banco. Toque no nome para ver as condições dele.</p>
     <div class="panel bks">
       <ol class="bk-lista" id="bk-lista">@@D_BANCOS@@</ol>
@@ -184,9 +174,10 @@ MAIN = """  <section class="hero">
     <div class="note"><b>Sobre estes números.</b> <span id="bk-nota">@@D_BK_NOTA@@</span> Veja também o <a href="/comparador-bancos">comparador de bancos</a> e a <a href="/financiamento-imobiliario">parcela por valor e prazo</a>.</div>
   </section>
 
+  <p class="kicker det-t">Detalhes</p>
+  <details class="mais">
+    <summary><h2 id="t-amort">Amortização antecipada</h2></summary>
   <section class="blk amsec" id="amortizacao" aria-labelledby="t-amort">
-    <div class="kicker">Pagar antes</div>
-    <h2 id="t-amort">Pagar antes pode poupar milhares de reais</h2>
     <p class="lead amlead">No começo do contrato, boa parte da parcela é juros. Quando você paga um valor a mais, a dívida em que os juros incidem diminui: você termina antes e paga menos. Veja quanto isso vale no seu cenário.</p>
     <div class="split amwhy">
       <div class="split-t">
@@ -200,7 +191,6 @@ MAIN = """  <section class="hero">
         <div class="eixo"><span>Ano 1</span><span id="amort-ano-fim">Ano @@V_PRAZO@@</span></div>
       </div>
     </div>
-
     <details class="amort amsim" id="det-amsim">
       <summary>Simular: pagar a mais todo mês ou amortizar de uma vez</summary>
       <div class="panel amx">
@@ -229,7 +219,6 @@ MAIN = """  <section class="hero">
         <div class="amd"><h4>Compare com outro uso do dinheiro</h4><p>Amortizar equivale a render a taxa da dívida: <b id="am-taxa-aa">@@D_AM_TAXA@@</b> ao ano nesta simulação. Compare com o que o mesmo dinheiro renderia, já descontados impostos, e mantenha uma reserva de emergência. Não é recomendação de investimento.</p></div>
       </div>
     </details>
-
     <details class="amort" id="det-amort">
       <summary>Ver a amortização ano a ano</summary>
       <div class="tw"><table id="tab-amort">
@@ -241,16 +230,24 @@ MAIN = """  <section class="hero">
       <div class="hint" id="amort-nota">@@D_AMORT_NOTA@@</div>
     </details>
   </section>
+  </details>
 
   <section class="blk" aria-labelledby="t-guias">
-    <div class="kicker">Guias</div>
-    <h2 id="t-guias">Entenda antes de decidir</h2>
+    <h2 id="t-guias">Guias</h2>
     <div class="cols3">@@CARTOES@@</div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-outros">
+    <h2 id="t-outros">Outros simuladores de crédito</h2>
+    <div class="cols3">
+      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
+      <a class="card" href="https://condominio.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="condominio"><h3>Empréstimo para condomínios</h3><p>Obra no prédio? Veja a parcela por unidade antes de levar o assunto à assembleia.</p><span class="go">Simular para o condomínio →</span></a>
+      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
+    </div>
   </section>
 
   <section class="blk split faqs" aria-labelledby="t-faq">
     <div class="split-t">
-      <div class="kicker">Dúvidas</div>
       <h2 id="t-faq">Perguntas frequentes</h2>
     </div>
     <div class="faq">@@FAQ@@</div>
